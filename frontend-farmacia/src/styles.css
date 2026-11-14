@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Museo Sans';
+  src: url('/fonts/museo-sans-900.otf') format('opentype'),
+       local('Museo Sans 900'),
+       local('MuseoSans-900');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-museo {
+  font-family: 'Museo Sans', system-ui, -apple-system, sans-serif !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em;
+}
