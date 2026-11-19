@@ -1,20 +1,22 @@
-<!-- PORTAL DE ADMINISTRACIÓN Y DELIVERY: FARMACIAS COMUNITARIAS PEÑALOLÉN -->
+<!-- ========================================================================= -->
+<!-- PORTAL DE ADMINISTRACIÓN Y DESPACHO: FARMACIAS COMUNITARIAS PEÑALOLÉN       -->
+<!-- ========================================================================= -->
 <div class="min-h-screen bg-[#f8f6fc] flex flex-col text-slate-800 antialiased font-sans">
 
   <!-- ========================================================================= -->
-  <!-- 1. HEADER INSTITUCIONAL AZUL MARINO (PALETA PEÑALOLÉN)                   -->
+  <!-- 1. HEADER INSTITUCIONAL (FONDO ENSANCHADO Y ESTILIZADO)                   -->
   <!-- ========================================================================= -->
-  <header class="bg-[#1e295b] text-white px-4 sm:px-8 py-3.5 border-b border-[#293774] shadow-md sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+  <header class="bg-[#1e295b] text-white px-4 sm:px-8 py-5 sm:py-6 border-b border-[#293774] shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
       
-      <!-- Logo y Título Institucional -->
-      <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+      <!-- LADO IZQUIERDO: Logo Peñalolén + Título Institucional -->
+      <div class="flex items-center gap-3 sm:gap-4 shrink-0 w-full md:w-auto justify-between md:justify-start">
         <div class="flex items-center gap-3">
           <img src="/logo-penalolen.jpg" 
                alt="Peñalolén" 
-               class="h-10 sm:h-11 w-auto object-contain rounded shrink-0">
+               class="h-9 sm:h-10 w-auto object-contain rounded shrink-0">
           
-          <div class="h-8 w-[1.5px] bg-white/40"></div>
+          <div class="h-7 w-[1.5px] bg-white/40"></div>
           
           <div class="leading-[1.1] font-museo text-[10px] sm:text-[11px] text-white tracking-tight uppercase">
             <div class="font-museo font-black">Farmacias</div>
@@ -22,423 +24,1114 @@
           </div>
         </div>
 
-        <span class="hidden md:inline-block bg-white/10 text-white/90 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-white/20">
-          Panel de Administradores y Reparto
+        <span class="text-xs font-bold text-slate-300 md:hidden">
+          {{ rolActivo() === 'repartidor' ? 'Conductor de Reparto' : 'Químico Farmacéutico' }}
         </span>
       </div>
 
-      <!-- Enlace rápido hacia la Farmacia Comunitaria (4200) -->
-      <div class="flex items-center gap-3 shrink-0">
+      <!-- LADO DERECHO: CONMUTADOR DE ROL + ACCIONES -->
+      <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap justify-center sm:justify-end">
+        
+        <!-- SELECTOR DE ROL PROFESIONAL -->
+        <div class="bg-[#131b3e] p-1 rounded-xl border border-white/20 flex items-center gap-1 shadow-inner text-xs">
+          <button (click)="seleccionarRol('repartidor')"
+                  title="Cambiar a vista de Conductor de Reparto"
+                  class="px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 cursor-pointer text-xs"
+                  [ngClass]="rolActivo() === 'repartidor' ? 'bg-[#5b4f96] text-white shadow' : 'text-slate-300 hover:text-white'">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+            </svg>
+            <span>Conductor Reparto</span>
+          </button>
+
+          <button (click)="seleccionarRol('quimico')"
+                  title="Cambiar a vista de Químico Farmacéutico"
+                  class="px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 cursor-pointer text-xs"
+                  [ngClass]="rolActivo() === 'quimico' ? 'bg-emerald-600 text-white shadow' : 'text-slate-300 hover:text-white'">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+            </svg>
+            <span>Químico Farmacéutico</span>
+          </button>
+        </div>
+
+        <!-- Botón Reiniciar Demo -->
         <button (click)="reiniciarDatosDemo()" 
-                title="Reiniciar stock a 10 y estado inicial de prueba"
-                class="hidden sm:flex items-center gap-1.5 bg-[#5b4f96] hover:bg-[#4d3f8a] text-white text-xs px-3.5 py-2 rounded-xl transition font-bold shadow-sm cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                title="Reiniciar datos de prueba a valores iniciales"
+                class="h-8 sm:h-8.5 px-3 bg-white/10 hover:bg-white/20 text-white text-xs rounded-xl transition font-medium border border-white/20 shadow-xs flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
           </svg>
-          <span>Reiniciar Demo</span>
+          <span class="hidden lg:inline">Reiniciar Datos</span>
         </button>
 
+        <!-- Enlace hacia la Tienda Comunitaria (4200) -->
         <a href="http://localhost:4200" 
-           class="bg-white hover:bg-slate-100 text-[#1e295b] font-bold text-xs px-4 py-2 rounded-xl transition shadow flex items-center gap-2">
+           class="h-8 sm:h-8.5 px-3.5 bg-white hover:bg-slate-100 text-[#1e295b] font-bold text-xs rounded-xl transition shadow-xs flex items-center gap-1.5 cursor-pointer">
           <span>← Ir a la Tienda (4200)</span>
         </a>
+
       </div>
 
     </div>
   </header>
 
   <!-- ========================================================================= -->
-  <!-- 2. BARRA DE PESTAÑAS ADMINISTRATIVAS                                      -->
+  <!-- 2. BARRA DE PESTAÑAS (ADAPTATIVA SEGÚN ROL)                               -->
   <!-- ========================================================================= -->
-  <nav class="bg-white border-b border-slate-200/80 px-4 sm:px-8 sticky top-[69px] z-30 shadow-sm">
+  <nav class="bg-white border-b border-slate-200/80 px-4 sm:px-8 sticky top-[77px] z-30 shadow-xs">
     <div class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto py-2.5 no-scrollbar text-xs">
       
-      <button (click)="tabActiva.set('delivery')" 
-              class="px-4 py-2 rounded-xl font-bold transition flex items-center gap-2 shrink-0 cursor-pointer"
-              [ngClass]="tabActiva() === 'delivery' ? 'bg-[#1e295b] text-white shadow' : 'text-slate-600 hover:bg-slate-100'">
+      <!-- Pestaña 1: Despacho (Disponible para ambos roles) -->
+      <button (click)="intentarNavegar('despacho')" 
+              class="px-3.5 py-2 rounded-xl font-bold transition flex items-center gap-1.5 shrink-0 cursor-pointer"
+              [ngClass]="tabActiva() === 'despacho' ? 'bg-[#1e295b] text-white shadow' : 'text-slate-600 hover:bg-slate-100'">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
         </svg>
-        <span>Gestión de Delivery (Reparto HU-04)</span>
-        <span class="bg-white/20 text-white text-[10px] px-1.5 py-0.5 rounded-full font-mono">{{ totalDespachos() }}</span>
+        <span>Despacho</span>
+        <span class="bg-white/20 text-white text-[10px] px-1.5 py-0.2 rounded-full font-mono">{{ totalDespachos() }}</span>
       </button>
 
-      <button (click)="tabActiva.set('bodega')" 
-              class="px-4 py-2 rounded-xl font-bold transition flex items-center gap-2 shrink-0 cursor-pointer"
+      <!-- Pestaña 2: Bodega (En modo consulta para Repartidor, completa para Químico) -->
+      <button (click)="intentarNavegar('bodega')" 
+              class="px-3.5 py-2 rounded-xl font-bold transition flex items-center gap-1.5 shrink-0 cursor-pointer"
               [ngClass]="tabActiva() === 'bodega' ? 'bg-[#1e295b] text-white shadow' : 'text-slate-600 hover:bg-slate-100'">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
         </svg>
-        <span>Bodega e Inventario (Control FEFO HU-03)</span>
+        <span>{{ esQuimico() ? 'Bodega e Inventario' : 'Bodega (Ubicaciones)' }}</span>
       </button>
 
-      <button (click)="tabActiva.set('balances')" 
-              class="px-4 py-2 rounded-xl font-bold transition flex items-center gap-2 shrink-0 cursor-pointer"
-              [ngClass]="tabActiva() === 'balances' ? 'bg-[#1e295b] text-white shadow' : 'text-slate-600 hover:bg-slate-100'">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-        </svg>
-        <span>Balances Financieros y Ahorro</span>
-      </button>
+      <!-- Pestaña 3: Validación de Recetas (SOLO VISIBLE PARA QUÍMICO FARMACÉUTICO) -->
+      @if (esQuimico()) {
+        <button (click)="intentarNavegar('recetas')" 
+                class="px-3.5 py-2 rounded-xl font-bold transition flex items-center gap-1.5 shrink-0 cursor-pointer"
+                [ngClass]="tabActiva() === 'recetas' ? 'bg-[#1e295b] text-white shadow' : 'text-slate-600 hover:bg-slate-100'">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <span>Validación de Recetas</span>
+          @if (totalRecetasPendientes() > 0) {
+            <span class="bg-rose-500 text-white text-[10px] px-1.5 py-0.2 rounded-full font-extrabold">{{ totalRecetasPendientes() }}</span>
+          }
+        </button>
 
-      <button (click)="tabActiva.set('estadisticas')" 
-              class="px-4 py-2 rounded-xl font-bold transition flex items-center gap-2 shrink-0 cursor-pointer"
-              [ngClass]="tabActiva() === 'estadisticas' ? 'bg-[#1e295b] text-white shadow' : 'text-slate-600 hover:bg-slate-100'">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-        </svg>
-        <span>Estadísticas Comunitarias</span>
-      </button>
+        <!-- Pestaña 4: Balances y Ahorro Municipal (SOLO QUÍMICO FARMACÉUTICO) -->
+        <button (click)="intentarNavegar('balances')" 
+                class="px-3.5 py-2 rounded-xl font-bold transition flex items-center gap-1.5 shrink-0 cursor-pointer"
+                [ngClass]="tabActiva() === 'balances' ? 'bg-[#1e295b] text-white shadow' : 'text-slate-600 hover:bg-slate-100'">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span>Balances y Ahorro</span>
+        </button>
 
-      <button (click)="tabActiva.set('nuevo-despacho')" 
-              class="px-4 py-2 rounded-xl font-bold transition flex items-center gap-2 shrink-0 cursor-pointer"
+        <!-- Pestaña 5: Estadísticas Comunales (SOLO QUÍMICO FARMACÉUTICO) -->
+        <button (click)="intentarNavegar('estadisticas')" 
+                class="px-3.5 py-2 rounded-xl font-bold transition flex items-center gap-1.5 shrink-0 cursor-pointer"
+                [ngClass]="tabActiva() === 'estadisticas' ? 'bg-[#1e295b] text-white shadow' : 'text-slate-600 hover:bg-slate-100'">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+          <span>Estadísticas</span>
+        </button>
+      }
+
+      <!-- Pestaña 6: Nueva Solicitud Manual (Disponible para ambos) -->
+      <button (click)="intentarNavegar('nuevo-despacho')" 
+              class="px-3.5 py-2 rounded-xl font-bold transition flex items-center gap-1.5 shrink-0 cursor-pointer"
               [ngClass]="tabActiva() === 'nuevo-despacho' ? 'bg-[#1e295b] text-white shadow' : 'text-slate-600 hover:bg-slate-100'">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
         </svg>
-        <span>Nueva Solicitud de Despacho</span>
+        <span>Nueva Solicitud</span>
       </button>
 
     </div>
   </nav>
 
   <!-- ========================================================================= -->
-  <!-- 3. CONTENIDO PRINCIPAL SEGÚN PESTAÑA ACTIVA                               -->
+  <!-- 3. CONTENIDO PRINCIPAL                                                    -->
   <!-- ========================================================================= -->
   <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-8 space-y-6">
 
-    <!-- --------------------------------------------------------------------- -->
-    <!-- PESTAÑA 1: GESTIÓN DE DELIVERY / REPARTO (HU-04)                      -->
-    <!-- --------------------------------------------------------------------- -->
-    @if (tabActiva() === 'delivery') {
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA: DESPACHO                                                     -->
+    <!-- (UNIFICADA PARA FARMACÉUTICO / CON SUBVISTAS PARA REPARTIDOR)          -->
+    <!-- ===================================================================== -->
+    @if (tabActiva() === 'despacho') {
       <div class="space-y-6 animate-in fade-in duration-150">
         
-        <!-- Tarjetas KPI de Estado de Reparto -->
+        <!-- TARJETAS KPI DE ESTADO DE DESPACHO (CUÁNTOS HAY, EN CAMINO, TERMINADOS) -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-1">
-            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Despachos</span>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-1">
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total de Pedidos</span>
             <div class="text-3xl font-extrabold text-[#1e295b]">{{ totalDespachos() }}</div>
-            <p class="text-[11px] text-slate-400">Rutas Peñalolén</p>
+            <p class="text-[11px] text-slate-400">Despachos registrados</p>
           </div>
 
-          <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm space-y-1 bg-amber-50/40">
+          <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-xs space-y-1 bg-amber-50/40">
             <span class="text-xs font-bold text-amber-800 uppercase tracking-wider">En Preparación</span>
             <div class="text-3xl font-extrabold text-amber-700">{{ despachosEnPreparacion() }}</div>
             <p class="text-[11px] text-amber-600">Farmacia Central Av. Grecia</p>
           </div>
 
-          <div class="bg-white rounded-2xl p-4 border border-blue-200 shadow-sm space-y-1 bg-blue-50/40">
-            <span class="text-xs font-bold text-blue-800 uppercase tracking-wider">En Ruta Móvil</span>
+          <div class="bg-white rounded-2xl p-4 border border-blue-200 shadow-xs space-y-1 bg-blue-50/40">
+            <span class="text-xs font-bold text-blue-800 uppercase tracking-wider">Van en Camino</span>
             <div class="text-3xl font-extrabold text-[#1e295b]">{{ despachosEnRuta() }}</div>
             <p class="text-[11px] text-blue-600">Furgón Comunal en trayecto</p>
           </div>
 
-          <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm space-y-1 bg-emerald-50/40">
-            <span class="text-xs font-bold text-emerald-800 uppercase tracking-wider">Entregados Hoy</span>
+          <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-xs space-y-1 bg-emerald-50/40">
+            <span class="text-xs font-bold text-emerald-800 uppercase tracking-wider">Terminados</span>
             <div class="text-3xl font-extrabold text-emerald-700">{{ despachosEntregados() }}</div>
-            <p class="text-[11px] text-emerald-600">Recepción conforme</p>
+            <p class="text-[11px] text-emerald-600">Entregados con recepción conforme</p>
           </div>
         </div>
 
-        <!-- Filtros y Barra de Acciones -->
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div class="flex items-center gap-3">
-            <span class="font-bold text-slate-700">Filtrar por Macrosector:</span>
-            <select [ngModel]="filtroSector()" (ngModelChange)="filtroSector.set($event)" class="px-3 py-1.5 border rounded-xl bg-slate-50 outline-none">
-              <option value="todos">Todos los macrosectores</option>
-              <option value="alto">Peñalolén Alto (Sector Cordillera)</option>
-              <option value="nuevo">Peñalolén Nuevo (Sector Central)</option>
-              <option value="san_luis">San Luis (Sector Poniente)</option>
-            </select>
-          </div>
+        <!-- =================================================================== -->
+        <!-- VISTA DE REPARTIDOR: BOTONES DE RUTA Y ORDENAMIENTO (1 A 3 DÍAS)    -->
+        <!-- =================================================================== -->
+        @if (!esQuimico()) {
+          <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+            
+            <!-- Selector de Sub-vistas -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button (click)="subVistaReparto.set('lista')"
+                      class="px-3.5 py-2 rounded-xl font-bold transition flex items-center gap-1.5 cursor-pointer text-xs"
+                      [ngClass]="subVistaReparto() === 'lista' ? 'bg-[#1e295b] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'">
+                <span>Lista de Pedidos</span>
+              </button>
+              <button (click)="subVistaReparto.set('calendario')"
+                      class="px-3.5 py-2 rounded-xl font-bold transition flex items-center gap-1.5 cursor-pointer text-xs"
+                      [ngClass]="subVistaReparto() === 'calendario' ? 'bg-[#1e295b] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'">
+                <span>Calendario de Turnos</span>
+              </button>
+              <button (click)="subVistaReparto.set('mapa')"
+                      class="px-3.5 py-2 rounded-xl font-bold transition flex items-center gap-1.5 cursor-pointer text-xs"
+                      [ngClass]="subVistaReparto() === 'mapa' ? 'bg-[#1e295b] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'">
+                <span>Mapa Territorial</span>
+              </button>
+            </div>
 
-          <div class="flex items-center gap-3">
-            <span class="font-bold text-slate-700">Estado:</span>
-            <select [ngModel]="filtroEstado()" (ngModelChange)="filtroEstado.set($event)" class="px-3 py-1.5 border rounded-xl bg-slate-50 outline-none">
-              <option value="todos">Todos los estados</option>
-              <option value="EN_PREPARACION">En Preparación</option>
-              <option value="EN_RUTA">En Ruta</option>
-              <option value="ENTREGADO">Entregados</option>
-            </select>
-
-            <button (click)="cargarDespachos()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1.5 cursor-pointer">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-              </svg>
-              <span>Actualizar</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Listado de Despachos Comunitarios -->
-        <div class="space-y-4">
-          @for (d of despachosFiltrados(); track d.folio) {
-            <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-blue-300 transition">
+            <!-- Botones Operativos de Ruta para Conductor -->
+            <div class="flex items-center gap-2.5 flex-wrap">
               
-              <!-- Información Principal -->
-              <div class="space-y-2">
-                <div class="flex items-center gap-3">
-                  <span class="font-mono font-extrabold text-lg text-[#1e295b] bg-[#ece8f6] px-3 py-1 rounded-xl">
-                    {{ d.folio }}
-                  </span>
-                  
-                  <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full inline-flex items-center gap-1.5"
-                        [ngClass]="{
-                          'bg-amber-100 text-amber-900 border border-amber-300': d.estadoDespacho === 'EN_PREPARACION',
-                          'bg-blue-100 text-blue-900 border border-blue-300 animate-pulse': d.estadoDespacho === 'EN_RUTA',
-                          'bg-emerald-100 text-emerald-900 border border-emerald-300': d.estadoDespacho === 'ENTREGADO'
-                        }">
-                    @if (d.estadoDespacho === 'EN_RUTA') {
-                      <svg class="w-3.5 h-3.5 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
-                      </svg>
-                      <span>En Ruta</span>
-                    } @else if (d.estadoDespacho === 'ENTREGADO') {
-                      <svg class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                      </svg>
-                      <span>Entregado</span>
-                    } @else {
-                      <svg class="w-3.5 h-3.5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                      </svg>
-                      <span>En Preparación</span>
-                    }
-                  </span>
+              <!-- Orden Automático por Sector y Fecha (1 a 3 días hábiles) -->
+              <button (click)="criterioOrden.set(criterioOrden() === 'prioridad_fecha' ? 'folio' : 'prioridad_fecha')"
+                      title="Ordenar automáticamente según plazo de 1 a 3 días hábiles y macrosector"
+                      class="px-3.5 py-2 rounded-xl font-bold text-xs transition border flex items-center gap-1.5 cursor-pointer"
+                      [ngClass]="criterioOrden() === 'prioridad_fecha' ? 'bg-indigo-50 border-indigo-300 text-[#1e295b]' : 'bg-slate-50 border-slate-200 text-slate-700'">
+                <svg class="w-3.5 h-3.5 text-[#1e295b]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/>
+                </svg>
+                <span>Ordenar: Plazo (1-3 días) y Sector</span>
+              </button>
 
-                  <span class="text-xs text-slate-500 font-medium">
-                    Macrosector: <strong class="capitalize text-slate-800">{{ d.datosDespacho?.sector || 'alto' }}</strong>
-                  </span>
-                </div>
+              <!-- Botón Armar Ruta Semanal Optimizada Actualizable -->
+              <button (click)="armarRutaSemanal()"
+                      class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-4 py-2 rounded-xl transition shadow-xs flex items-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                <span>{{ mostrarRutaSemanal() ? 'Recalcular Ruta Semanal' : 'Armar Ruta Semanal' }}</span>
+              </button>
 
-                <div class="text-xs text-slate-600 space-y-0.5">
-                  <p class="font-bold text-slate-900 text-sm">
-                    Vecino: {{ d.nombreCliente || 'Juan Pérez González' }} 
-                    <span class="text-slate-400 font-mono font-normal">({{ d.rutCliente || '11.111.111-1' }})</span>
-                  </p>
-                  <p class="flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                    <span>Dirección: <strong class="text-slate-800">{{ d.datosDespacho?.direccion || 'Diagonal Las Torres 1234, Peñalolén' }}</strong></span>
-                  </p>
-                  @if (d.datosDespacho?.indicaciones) {
-                    <p class="text-amber-800 bg-amber-50 px-2 py-0.5 rounded inline-block">
-                      Ref: {{ d.datosDespacho.indicaciones }}
-                    </p>
-                  }
-                  <p class="text-slate-400">Repartidor: {{ d.repartidor || 'Equipo Municipal' }} • Horario estimado: {{ d.horaEstimada || 'Hoy en la tarde' }}</p>
-                </div>
+            </div>
 
-                <div class="pt-1 flex items-center gap-2 text-xs text-slate-500">
-                  <span>Productos:</span>
-                  @for (it of d.items; track it.productoId) {
-                    <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-lg font-medium">
-                      {{ it.nombre }} ({{ it.cantidad }} un.)
+          </div>
+        }
+
+        <!-- =================================================================== -->
+        <!-- RUTA SEMANAL OPTIMIZADA ACTUALIZABLE (CUANDO ESTÁ GENERADA)         -->
+        <!-- =================================================================== -->
+        @if (!esQuimico() && mostrarRutaSemanal()) {
+          <div class="bg-gradient-to-br from-indigo-900 to-[#1e295b] text-white rounded-3xl p-6 sm:p-8 space-y-6 shadow-md animate-in slide-in-from-top-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
+              <div>
+                <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
+                  Ruta Semanal Inteligente Peñalolén
+                </span>
+                <h3 class="text-xl font-black mt-2">Planificación de Rutas: Plazos de 1 a 3 Días Hábiles</h3>
+                <p class="text-xs text-slate-300">Agrupación por criticidad clínica del fármaco y cercanía geográfica por macrosectores.</p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button (click)="armarRutaSemanal()"
+                        class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition border border-white/20 flex items-center gap-1.5 cursor-pointer">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                  </svg>
+                  <span>Actualizar Plan</span>
+                </button>
+                <button (click)="mostrarRutaSemanal.set(false)" class="text-slate-400 hover:text-white font-bold text-xs p-2">✕</button>
+              </div>
+            </div>
+
+            <!-- Grilla Semanal Lunes a Viernes -->
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 text-xs">
+              @for (item of rutaSemanal(); track item.dia) {
+                <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/15 space-y-3 flex flex-col justify-between">
+                  <div class="space-y-1">
+                    <div class="flex justify-between items-center">
+                      <span class="font-black text-sm uppercase text-amber-300">{{ item.dia }}</span>
+                      <span class="text-[10px] text-slate-300 font-mono">{{ item.fecha }}</span>
+                    </div>
+                    <p class="font-extrabold text-white text-xs leading-tight">{{ item.macrosector }}</p>
+                    <p class="text-[11px] text-slate-300">{{ item.movil }}</p>
+                  </div>
+
+                  <div class="bg-black/20 p-2.5 rounded-xl space-y-1">
+                    <span class="text-[10px] text-emerald-300 font-bold block">{{ item.plazoMaximo }}</span>
+                    <span class="text-[10px] text-slate-300 block">Distancia: <strong>{{ item.kmEstimados }}</strong></span>
+                    <span class="text-[10px] text-slate-400 block font-mono">Pedidos en cola: {{ item.pedidos.length }}</span>
+                  </div>
+
+                  <div class="pt-1">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md inline-block"
+                          [ngClass]="item.estadoRuta.includes('Planificada') ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-white/10 text-slate-300'">
+                      {{ item.estadoRuta }}
                     </span>
-                  }
-                  <span class="font-extrabold text-[#1e295b] ml-1">{{ formatearPrecio(d.total) }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- =================================================================== -->
+        <!-- VISTA DE QUÍMICO FARMACÉUTICO:                                      -->
+        <!-- ESTADÍSTICAS DEMOGRÁFICAS Y SOCIOECONÓMICAS                         -->
+        <!-- =================================================================== -->
+        @if (esQuimico()) {
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="text-xs font-bold text-[#5b4f96] uppercase tracking-wider bg-[#ece8f6] px-3 py-1 rounded-full">
+                Análisis Demográfico y Socioeconómico
+              </span>
+              <h3 class="text-lg font-black text-slate-900 mt-2">Estadísticas de Compradores en Peñalolén</h3>
+              <p class="text-xs text-slate-500">Comportamiento de compra según macrosectores, niveles socioeconómicos y tramos Fonasa.</p>
+            </div>
+
+            <!-- Grilla de Sectores Demográficos y Socioeconómicos -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              
+              <!-- 1. Peñalolén Alto -->
+              <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="bg-[#1e295b] text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg">
+                    Peñalolén Alto
+                  </span>
+                  <span class="text-xs font-extrabold text-[#1e295b]">45% Demanda</span>
+                </div>
+                <div>
+                  <h4 class="font-extrabold text-slate-900 text-sm">Sector Cordillera</h4>
+                  <p class="text-xs text-slate-600 mt-1"><strong>Nivel Socioeconómico:</strong> C3 - D</p>
+                  <p class="text-xs text-slate-600"><strong>Demografía Principal:</strong> 48% Adultos Mayores (60+ años) inscritos en programa crónico cardiovascular y articular (Losartán, Paracetamol).</p>
+                </div>
+                <div class="text-[11px] text-slate-500 bg-white p-2.5 rounded-xl border border-slate-200">
+                  Mayor lejanía territorial respecto a farmacias comerciales. Plazo prioritario de 24 hrs para hipertensos.
                 </div>
               </div>
 
-              <!-- Botones de Acción para Repartidores (HU-04 / Caso P-05) -->
-              <div class="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0">
-                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider text-center">Cambiar Estado (HU-04):</span>
+              <!-- 2. Peñalolén Nuevo -->
+              <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="bg-[#5b4f96] text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg">
+                    Peñalolén Nuevo
+                  </span>
+                  <span class="text-xs font-extrabold text-[#5b4f96]">32% Demanda</span>
+                </div>
+                <div>
+                  <h4 class="font-extrabold text-slate-900 text-sm">Sector Central / Cívico</h4>
+                  <p class="text-xs text-slate-600 mt-1"><strong>Nivel Socioeconómico:</strong> C2 - C3</p>
+                  <p class="text-xs text-slate-600"><strong>Demografía Principal:</strong> Familias jóvenes con niños en edad escolar y adultos activos; patologías respiratorias y digestivas (Jarabe pediátrico, Salbutamol, Omeprazol).</p>
+                </div>
+                <div class="text-[11px] text-slate-500 bg-white p-2.5 rounded-xl border border-slate-200">
+                  Sectores Consistorial, Los Presidentes y Quilín Norte. Frecuencia de compra quincenal planificada.
+                </div>
+              </div>
+
+              <!-- 3. San Luis -->
+              <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="bg-emerald-700 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg">
+                    San Luis
+                  </span>
+                  <span class="text-xs font-extrabold text-emerald-800">23% Demanda</span>
+                </div>
+                <div>
+                  <h4 class="font-extrabold text-slate-900 text-sm">Sector Poniente</h4>
+                  <p class="text-xs text-slate-600 mt-1"><strong>Nivel Socioeconómico:</strong> D - E</p>
+                  <p class="text-xs text-slate-600"><strong>Demografía Principal:</strong> Población prioritaria Fonasa Tramo A y B con subsidio municipal Cormup del 85% al 100%. Medicamentos crónicos y antibióticos.</p>
+                </div>
+                <div class="text-[11px] text-slate-500 bg-white p-2.5 rounded-xl border border-slate-200">
+                  Alta rotación de fármacos esenciales y cobertura en centros comunitarios Cesfam San Luis.
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Gráficos de Distribución Socioeconómica y Etaria -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-slate-100 text-xs">
+              
+              <!-- Distribución por Tramo Fonasa -->
+              <div class="space-y-3">
+                <span class="font-bold text-slate-700 block">Distribución por Tramo de Salud Fonasa</span>
+                <div class="space-y-2">
+                  <div>
+                    <div class="flex justify-between font-semibold mb-0.5">
+                      <span>Fonasa Tramo A (Gratuidad Total de Salud)</span>
+                      <span class="font-extrabold text-slate-900">38%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                      <div class="bg-[#1e295b] h-full rounded-full" style="width: 38%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between font-semibold mb-0.5">
+                      <span>Fonasa Tramo B (Copago Mínimo Social)</span>
+                      <span class="font-extrabold text-slate-900">34%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                      <div class="bg-[#5b4f96] h-full rounded-full" style="width: 34%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between font-semibold mb-0.5">
+                      <span>Fonasa Tramo C y D</span>
+                      <span class="font-extrabold text-slate-900">28%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                      <div class="bg-slate-400 h-full rounded-full" style="width: 28%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Distribución por Grupo Etario -->
+              <div class="space-y-3">
+                <span class="font-bold text-slate-700 block">Distribución de Compradores por Grupo Etario</span>
+                <div class="space-y-2">
+                  <div>
+                    <div class="flex justify-between font-semibold mb-0.5">
+                      <span>Adultos Mayores Crónicos (60+ años)</span>
+                      <span class="font-extrabold text-emerald-800">58%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                      <div class="bg-emerald-600 h-full rounded-full" style="width: 58%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between font-semibold mb-0.5">
+                      <span>Población Infantil y Pediátrica (0-14 años)</span>
+                      <span class="font-extrabold text-slate-900">24%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                      <div class="bg-indigo-500 h-full rounded-full" style="width: 24%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between font-semibold mb-0.5">
+                      <span>Adultos en Edad Productiva (15-59 años)</span>
+                      <span class="font-extrabold text-slate-900">18%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                      <div class="bg-slate-400 h-full rounded-full" style="width: 18%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        }
+
+        <!-- =================================================================== -->
+        <!-- LISTADO DE PEDIDOS (CON PLAZO ESTIMADO DE 1 A 3 DÍAS HÁBILES)       -->
+        <!-- =================================================================== -->
+        @if (esQuimico() || subVistaReparto() === 'lista') {
+          
+          <!-- Filtros de Despachos -->
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-3">
+              <span class="font-bold text-slate-700">Sector:</span>
+              <select [ngModel]="filtroSector()" (ngModelChange)="filtroSector.set($event)" class="px-3 py-1.5 border rounded-xl bg-slate-50 outline-none cursor-pointer">
+                <option value="todos">Todos los macrosectores</option>
+                <option value="alto">Peñalolén Alto (Sector Cordillera)</option>
+                <option value="nuevo">Peñalolén Nuevo (Sector Central)</option>
+                <option value="san_luis">San Luis (Sector Poniente)</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="font-bold text-slate-700">Estado:</span>
+              <select [ngModel]="filtroEstado()" (ngModelChange)="filtroEstado.set($event)" class="px-3 py-1.5 border rounded-xl bg-slate-50 outline-none cursor-pointer">
+                <option value="todos">Todos los estados</option>
+                <option value="EN_PREPARACION">En Preparación</option>
+                <option value="EN_RUTA">Van en Camino</option>
+                <option value="ENTREGADO">Terminados</option>
+              </select>
+
+              <button (click)="cargarDatos()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                <span>Actualizar</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Listado de Despachos Comunitarios -->
+          <div class="space-y-4">
+            @for (d of despachosFiltrados(); track d.folio) {
+              <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-blue-300 transition">
                 
-                <div class="flex items-center gap-2">
-                  <button (click)="cambiarEstadoDespacho(d.folio, 'EN_PREPARACION')"
-                          [disabled]="d.estadoDespacho === 'EN_PREPARACION'"
-                          class="px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
-                          [ngClass]="d.estadoDespacho === 'EN_PREPARACION' ? 'bg-amber-100 text-amber-800 font-extrabold' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                    <span>Preparar</span>
-                  </button>
+                <div class="space-y-2">
+                  <div class="flex items-center gap-3 flex-wrap">
+                    <span class="font-mono font-extrabold text-lg text-[#1e295b] bg-[#ece8f6] px-3 py-1 rounded-xl">
+                      {{ d.folio }}
+                    </span>
+                    
+                    <!-- Insignia de Estado -->
+                    <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full inline-flex items-center gap-1.5"
+                          [ngClass]="{
+                            'bg-amber-100 text-amber-900 border border-amber-300': d.estadoDespacho === 'EN_PREPARACION',
+                            'bg-blue-100 text-blue-900 border border-blue-300 animate-pulse': d.estadoDespacho === 'EN_RUTA',
+                            'bg-emerald-100 text-emerald-900 border border-emerald-300': d.estadoDespacho === 'ENTREGADO'
+                          }">
+                      @if (d.estadoDespacho === 'EN_RUTA') {
+                        <span>Va en Camino</span>
+                      } @else if (d.estadoDespacho === 'ENTREGADO') {
+                        <span>Terminado</span>
+                      } @else {
+                        <span>En Preparación</span>
+                      }
+                    </span>
 
-                  <button (click)="cambiarEstadoDespacho(d.folio, 'EN_RUTA')"
-                          [disabled]="d.estadoDespacho === 'EN_RUTA'"
-                          class="px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer"
-                          [ngClass]="d.estadoDespacho === 'EN_RUTA' ? 'bg-[#1e295b] text-white font-extrabold' : 'bg-blue-50 hover:bg-blue-100 text-[#1e295b]'">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
-                    </svg>
-                    <span>Poner En Ruta</span>
-                  </button>
+                    <!-- Plazo Calculado de 1 a 3 Días Hábiles según Relevancia Médica -->
+                    @let plazo = obtenerPlazoEntrega(d);
+                    <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg border inline-flex items-center gap-1"
+                          [ngClass]="plazo.badgeClass">
+                      <span>Plazo: {{ plazo.etiqueta }}</span>
+                    </span>
 
-                  <button (click)="cambiarEstadoDespacho(d.folio, 'ENTREGADO')"
-                          [disabled]="d.estadoDespacho === 'ENTREGADO'"
-                          class="px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer"
-                          [ngClass]="d.estadoDespacho === 'ENTREGADO' ? 'bg-emerald-700 text-white font-extrabold' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800'">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                    </svg>
-                    <span>Entregado</span>
-                  </button>
+                    <span class="text-xs text-slate-500 font-medium">
+                      Sector: <strong class="capitalize text-slate-800">{{ d.datosDespacho?.sector === 'alto' ? 'Peñalolén Alto' : d.datosDespacho?.sector === 'nuevo' ? 'Peñalolén Nuevo' : 'San Luis' }}</strong>
+                    </span>
+                  </div>
+
+                  <div class="text-xs text-slate-600 space-y-0.5">
+                    <p class="font-bold text-slate-900 text-sm">
+                      Destinatario: {{ d.nombreCliente || 'Juan Pérez González' }} 
+                      <span class="text-slate-400 font-mono font-normal">({{ d.rutCliente || '11.111.111-1' }})</span>
+                    </p>
+                    <p class="flex items-center gap-1.5">
+                      <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                      </svg>
+                      <span>Dirección: <strong class="text-slate-800">{{ d.datosDespacho?.direccion || 'Diagonal Las Torres 1234, Peñalolén' }}</strong></span>
+                    </p>
+                    @if (d.datosDespacho?.indicaciones) {
+                      <p class="text-amber-800 bg-amber-50 px-2 py-0.5 rounded inline-block">
+                        Ref: {{ d.datosDespacho.indicaciones }}
+                      </p>
+                    }
+                    <p class="text-slate-500">Repartidor: <strong class="text-slate-700">{{ d.repartidor || 'Equipo Municipal' }}</strong> • Horario estimado: {{ d.horaEstimada || 'Hoy en la tarde' }}</p>
+                  </div>
+
+                  <div class="pt-1 flex items-center gap-2 text-xs text-slate-500 flex-wrap">
+                    <span>Medicamentos:</span>
+                    @for (it of d.items; track it.productoId) {
+                      <span class="bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-lg font-medium">
+                        {{ it.nombre }} ({{ it.cantidad }} un.)
+                      </span>
+                    }
+                    <span class="font-extrabold text-[#1e295b] ml-1">{{ formatearPrecio(d.total) }}</span>
+                  </div>
+                </div>
+
+                <!-- Botones de Acción de Estado -->
+                <div class="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0">
+                  <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider text-center">Cambiar Estado:</span>
+                  
+                  <div class="flex items-center gap-2">
+                    <button (click)="cambiarEstadoDespacho(d.folio, 'EN_PREPARACION')"
+                            [disabled]="d.estadoDespacho === 'EN_PREPARACION'"
+                            class="px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+                            [ngClass]="d.estadoDespacho === 'EN_PREPARACION' ? 'bg-amber-100 text-amber-800 font-extrabold' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'">
+                      <span>Preparar</span>
+                    </button>
+
+                    <button (click)="cambiarEstadoDespacho(d.folio, 'EN_RUTA')"
+                            [disabled]="d.estadoDespacho === 'EN_RUTA'"
+                            class="px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer"
+                            [ngClass]="d.estadoDespacho === 'EN_RUTA' ? 'bg-[#1e295b] text-white font-extrabold' : 'bg-blue-50 hover:bg-blue-100 text-[#1e295b]'">
+                      <span>En Ruta</span>
+                    </button>
+
+                    <button (click)="cambiarEstadoDespacho(d.folio, 'ENTREGADO')"
+                            [disabled]="d.estadoDespacho === 'ENTREGADO'"
+                            class="px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer"
+                            [ngClass]="d.estadoDespacho === 'ENTREGADO' ? 'bg-emerald-700 text-white font-extrabold' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800'">
+                      <span>Terminado</span>
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            } @empty {
+              <div class="bg-white rounded-3xl p-12 text-center border border-slate-200 text-slate-400 text-xs">
+                No hay despachos registrados bajo este filtro territorial.
+              </div>
+            }
+          </div>
+
+        } @else if (subVistaReparto() === 'calendario') {
+          
+          <!-- CALENDARIO DE TURNOS PARA REPARTIDOR -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div>
+                <h4 class="font-extrabold text-slate-900 text-base">Calendario de Rutas y Turnos de Entrega</h4>
+                <p class="text-xs text-slate-500">Planificación territorial de móviles municipales.</p>
+              </div>
+              <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">Hoy en curso</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+                <div class="flex justify-between items-center text-xs">
+                  <span class="font-bold text-slate-700">San Luis (Sector Poniente)</span>
+                  <span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded-full font-bold">Completado</span>
+                </div>
+                <p class="text-xs text-slate-500">Móvil: Furgón #1 • Horario: 09:30 - 11:30 hrs</p>
+                <p class="text-[11px] text-slate-400">4 entregas realizadas con recepción conforme.</p>
+              </div>
+
+              <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+                <div class="flex justify-between items-center text-xs">
+                  <span class="font-bold text-slate-700">Peñalolén Nuevo (Central)</span>
+                  <span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded-full font-bold">Completado</span>
+                </div>
+                <p class="text-xs text-slate-500">Móvil: Furgón #2 • Horario: 11:30 - 13:30 hrs</p>
+                <p class="text-[11px] text-slate-400">3 entregas realizadas en Consistorial y Quilín.</p>
+              </div>
+
+              <div class="bg-slate-50 p-5 rounded-2xl border-2 border-[#1e295b] space-y-3">
+                <div class="flex justify-between items-center text-xs">
+                  <span class="font-bold text-[#1e295b]">Peñalolén Alto (Cordillera)</span>
+                  <span class="bg-blue-100 text-blue-800 text-[10px] px-2 py-0.5 rounded-full font-bold animate-pulse">En Trayecto</span>
+                </div>
+                <p class="text-xs text-slate-700"><strong>Móvil: Furgón #3 (Carlos Muñoz)</strong></p>
+                <p class="text-xs text-slate-500">Horario: 15:30 - 18:00 hrs • Av. Diagonal Las Torres</p>
+                <p class="text-[11px] text-[#1e295b] font-semibold bg-white p-2 rounded-lg border border-slate-200">
+                  Entrega actual: Folio DEMO-001 (Juan Pérez González)
+                </p>
+              </div>
+            </div>
+          </div>
+
+        } @else if (subVistaReparto() === 'mapa') {
+          
+          <!-- MAPA TERRITORIAL PARA REPARTIDOR -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-4">
+            <h4 class="font-extrabold text-slate-900 text-base">Mapa de Rutas Territoriales</h4>
+            <div class="relative w-full h-[360px] bg-slate-100 rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between p-6">
+              
+              <div class="flex justify-between items-center z-10">
+                <span class="bg-white/90 px-3 py-1 rounded-xl text-xs font-bold text-slate-700 shadow-xs">
+                  Sector Poniente: San Luis
+                </span>
+                <span class="bg-white/90 px-3 py-1 rounded-xl text-xs font-bold text-[#5b4f96] shadow-xs">
+                  Sector Central: Peñalolén Nuevo
+                </span>
+                <span class="bg-white/95 px-3 py-1 rounded-xl text-xs font-black text-[#1e295b] shadow-xs border border-[#1e295b]">
+                  Sector Cordillera: Peñalolén Alto
+                </span>
+              </div>
+
+              <!-- Simulación de Trayecto Activo -->
+              <div class="flex items-center justify-around my-6">
+                <div class="text-center">
+                  <div class="w-10 h-10 rounded-xl bg-[#1e295b] text-white flex items-center justify-center font-bold mx-auto shadow">
+                    FC
+                  </div>
+                  <span class="text-[10px] font-bold text-slate-700 mt-1 block">Farmacia Central</span>
+                  <span class="text-[9px] text-slate-400">Av. Grecia 8735</span>
+                </div>
+
+                <div class="flex-1 h-1 bg-gradient-to-r from-[#1e295b] to-emerald-600 mx-4 relative">
+                  <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#1e295b] text-white text-[9px] px-2 py-0.5 rounded-full font-mono shadow">
+                    Furgón #3 en ruta
+                  </div>
+                </div>
+
+                <div class="text-center">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold mx-auto shadow animate-bounce">
+                    ✓
+                  </div>
+                  <span class="text-[10px] font-bold text-slate-700 mt-1 block">Destino Actual</span>
+                  <span class="text-[9px] text-slate-400">Diagonal Las Torres</span>
                 </div>
               </div>
 
+              <div class="bg-white/90 backdrop-blur p-3 rounded-xl border border-slate-200 text-xs flex justify-between items-center">
+                <span>Ruta programada: <strong>Circuito Cordillera Norte (5.4 km)</strong></span>
+                <span class="text-emerald-700 font-bold">Arribo estimado: 15:45 hrs</span>
+              </div>
+
             </div>
-          } @empty {
-            <div class="bg-white rounded-3xl p-12 text-center border border-slate-200 text-slate-400 text-xs">
-              No hay despachos registrados bajo este filtro.
-            </div>
-          }
-        </div>
+          </div>
+
+        }
 
       </div>
     }
 
-    <!-- --------------------------------------------------------------------- -->
-    <!-- PESTAÑA 2: BODEGA E INVENTARIO (CONTROL FEFO HU-03)                   -->
-    <!-- --------------------------------------------------------------------- -->
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA: BODEGA E INVENTARIO                                          -->
+    <!-- (QF: AGREGAR, EDITAR, DESCARGAR/SUBIR PLANILLA CSV)                    -->
+    <!-- (REPARTIDOR: CANTIDAD, VENCIMIENTO, LUGAR DE GUARDADO)                -->
+    <!-- ===================================================================== -->
     @if (tabActiva() === 'bodega') {
       <div class="space-y-6 animate-in fade-in duration-150">
         
-        <!-- Tarjetas KPI de Bodega -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-1">
-            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Unidades Elegibles en Bodega</span>
-            <div class="text-3xl font-extrabold text-[#1e295b]">{{ totalUnidadesStock() }} un.</div>
-            <p class="text-[11px] text-slate-400">Total disponible para venta comunal</p>
-          </div>
-
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-1">
-            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Lotes Registrados</span>
-            <div class="text-3xl font-extrabold text-[#5b4f96]">{{ totalLotes() }} lotes</div>
-            <p class="text-[11px] text-slate-400">Control de fechas de vencimiento</p>
-          </div>
-
-          <div class="bg-white rounded-2xl p-5 border border-rose-200 shadow-sm space-y-1 bg-rose-50/40">
-            <span class="text-xs font-bold text-rose-800 uppercase tracking-wider">Lotes Vencidos en Cuarentena</span>
-            <div class="text-3xl font-extrabold text-rose-700">{{ lotesVencidos() }} lote(s)</div>
-            <p class="text-[11px] text-rose-600">Excluidos de la venta (Regla HU-03)</p>
-          </div>
-        </div>
-
-        <!-- Tabla Completa de Lotes FEFO -->
-        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h3 class="text-lg font-extrabold text-slate-900">Control de Lotes y Criterio FEFO (First Expire, First Out)</h3>
-              <p class="text-xs text-slate-500">El sistema despacha automáticamente del lote con vencimiento más próximo.</p>
+        <!-- VISTA DE REPARTIDOR (CONSULTA RÁPIDA: STOCK, VENCIMIENTO, LUGAR DE GUARDADO) -->
+        @if (!esQuimico()) {
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-5">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="text-xs font-bold text-[#5b4f96] uppercase tracking-wider bg-[#ece8f6] px-3 py-1 rounded-full">
+                Consulta Operativa de Bodega
+              </span>
+              <h3 class="text-lg font-black text-slate-900 mt-2">Ubicación de Medicamentos y Stock en Bodega</h3>
+              <p class="text-xs text-slate-500">Guía física para retiro y preparación de pedidos antes de salir a reparto.</p>
             </div>
 
-            <button (click)="reiniciarDatosDemo()" class="bg-[#5b4f96] hover:bg-[#4d3f8a] text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow inline-flex items-center gap-1.5 cursor-pointer">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-              </svg>
-              <span>Restaurar Stock Inicial de Prueba (10 un.)</span>
-            </button>
-          </div>
-
-          <div class="overflow-x-auto rounded-2xl border border-slate-200">
-            <table class="w-full text-left text-xs text-slate-700">
-              <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] font-bold border-b border-slate-200">
-                <tr>
-                  <th class="px-4 py-3.5">Medicamento</th>
-                  <th class="px-4 py-3.5">Código Lote</th>
-                  <th class="px-4 py-3.5 text-center">Stock Actual</th>
-                  <th class="px-4 py-3.5">Fecha Vencimiento</th>
-                  <th class="px-4 py-3.5">Días Restantes</th>
-                  <th class="px-4 py-3.5">Estado Criterio FEFO</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                @for (lote of lotes(); track lote.loteId) {
-                  <tr [ngClass]="{
-                        'bg-emerald-50/80 font-bold': lote.esProximoAVencer,
-                        'bg-rose-50/60 text-slate-400': lote.vencido
-                      }">
-                    <td class="px-4 py-3 font-bold text-slate-900">
-                      {{ lote.productoNombre }}
-                      <span class="block text-[11px] font-normal text-slate-500">{{ lote.principioActivo }}</span>
-                    </td>
-                    <td class="px-4 py-3 font-mono text-slate-800">{{ lote.codigoLote }}</td>
-                    <td class="px-4 py-3 text-center font-mono font-extrabold text-sm">{{ lote.cantidad }}</td>
-                    <td class="px-4 py-3 font-mono text-slate-600">{{ lote.fechaVencimiento }}</td>
-                    <td class="px-4 py-3 font-mono text-slate-600">
-                      @if (lote.vencido) {
-                        <span class="text-rose-600 font-bold">Vencido hace {{-lote.diasRestantes}} días</span>
-                      } @else {
-                        <span>{{ lote.diasRestantes }} días</span>
-                      }
-                    </td>
-                    <td class="px-4 py-3">
-                      @if (lote.vencido) {
-                        <span class="inline-flex items-center gap-1 bg-rose-100 text-rose-800 text-[10px] font-bold px-2.5 py-1 rounded-full border border-rose-200">
-                          <svg class="w-3 h-3 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
-                          </svg>
-                          <span>Vencido (Excluido venta)</span>
-                        </span>
-                      } @else if (lote.esProximoAVencer) {
-                        <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-900 text-[10px] font-extrabold px-3 py-1 rounded-full border border-emerald-300 shadow-sm">
-                          <svg class="w-3 h-3 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                          </svg>
-                          <span>Prioridad #1 FEFO (Despacho inmediato)</span>
-                        </span>
-                      } @else {
-                        <span class="inline-flex items-center gap-1 bg-blue-50 text-blue-800 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-blue-200">
-                          <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                          </svg>
-                          <span>Elegible siguiente</span>
-                        </span>
-                      }
-                    </td>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-left text-xs text-slate-700">
+                <thead class="bg-slate-50 text-slate-600 uppercase text-[10px] font-bold border-b border-slate-200">
+                  <tr>
+                    <th class="px-4 py-3.5">Medicamento</th>
+                    <th class="px-4 py-3.5 text-center">Cantidad Disponible</th>
+                    <th class="px-4 py-3.5">Fecha de Vencimiento</th>
+                    <th class="px-4 py-3.5">Lugar de Guardado en Bodega</th>
                   </tr>
-                }
-              </tbody>
-            </table>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  @for (lote of lotes(); track lote.loteId) {
+                    <tr [ngClass]="{'bg-rose-50/50 text-slate-400': lote.vencido}">
+                      <td class="px-4 py-3 font-bold text-slate-900">
+                        {{ lote.productoNombre }}
+                        <span class="block text-[11px] font-normal text-slate-500">{{ lote.principioActivo }}</span>
+                      </td>
+                      <td class="px-4 py-3 text-center font-mono font-extrabold text-sm">
+                        {{ lote.cantidad }} un.
+                      </td>
+                      <td class="px-4 py-3 font-mono">
+                        {{ lote.fechaVencimiento }}
+                        @if (lote.vencido) {
+                          <span class="text-rose-600 font-bold block text-[10px]">Vencido (No despachar)</span>
+                        } @else {
+                          <span class="text-slate-400 block text-[10px]">Quedan {{ lote.diasRestantes }} días</span>
+                        }
+                      </td>
+                      <td class="px-4 py-3">
+                        <span class="inline-flex items-center gap-1.5 font-bold px-3 py-1 rounded-xl text-xs"
+                              [ngClass]="lote.vencido ? 'bg-rose-100 text-rose-800' : 'bg-slate-100 text-slate-800 border border-slate-200'">
+                          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                          </svg>
+                          <span>{{ lote.lugarGuardado || 'Bodega Central' }}</span>
+                        </span>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs text-slate-600 space-y-1">
-            <p><strong>Criterio de Aceptación HU-03 (P-04):</strong> Al comprar 1 unidad de <em>Producto de prueba A</em>, se descuenta de <strong>LOTE-2026-A</strong> (saldo restante: 5). El <strong>LOTE-2025-V</strong> está vencido y se mantiene permanentemente excluido.</p>
+        } @else {
+
+          <!-- ================================================================= -->
+          <!-- VISTA DE QUÍMICO FARMACÉUTICO CON ACCIONES COMPLETAS              -->
+          <!-- ================================================================= -->
+          
+          <!-- Barra de Acciones de Bodega para QF (Agregar Medicamento + Subir/Bajar Planilla CSV) -->
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-black text-slate-900">Gestión de Catálogo e Inventario de Bodega</h3>
+              <p class="text-xs text-slate-500">Agrega o edita medicamentos individualmente o sincroniza mediante planilla CSV masiva.</p>
+            </div>
+
+            <div class="flex items-center gap-2.5 flex-wrap">
+              
+              <!-- Botón Agregar Nuevo Medicamento -->
+              <button (click)="abrirModalNuevoMedicamento()"
+                      class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-xs flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+                </svg>
+                <span>+ Agregar Medicamento</span>
+              </button>
+
+              <!-- Botón Descargar Planilla CSV en Formato Oficial -->
+              <button (click)="descargarPlanillaCSV()"
+                      title="Descargar plantilla de inventario en formato CSV para Excel"
+                      class="bg-[#1e295b] hover:bg-[#151f49] text-white font-bold text-xs px-3.5 py-2.5 rounded-xl transition shadow-xs flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                <span>Descargar Planilla (CSV)</span>
+              </button>
+
+              <!-- Botón Subir Planilla CSV -->
+              <label class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-3.5 py-2.5 rounded-xl transition border border-slate-300 flex items-center gap-1.5 cursor-pointer shadow-xs">
+                <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                </svg>
+                <span>Subir Planilla CSV</span>
+                <input type="file" accept=".csv" (change)="importarPlanillaCSV($event)" class="hidden">
+              </label>
+
+            </div>
+          </div>
+
+          <!-- Tarjetas KPI -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-1">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Unidades Elegibles</span>
+              <div class="text-3xl font-extrabold text-[#1e295b]">{{ totalUnidadesStock() }} un.</div>
+              <p class="text-[11px] text-slate-400">Total disponible para venta</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-1">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Lotes Registrados</span>
+              <div class="text-3xl font-extrabold text-[#5b4f96]">{{ totalLotes() }} lotes</div>
+              <p class="text-[11px] text-slate-400">Trazabilidad de vencimiento</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-amber-200 shadow-xs space-y-1 bg-amber-50/50">
+              <span class="text-xs font-bold text-amber-800 uppercase tracking-wider">Próximos a Vencer</span>
+              <div class="text-3xl font-extrabold text-amber-700">{{ lotesEnDeadZone().length }} lote(s)</div>
+              <p class="text-[11px] text-amber-600">&lt; 3 meses (Fraccionamiento)</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-rose-200 shadow-xs space-y-1 bg-rose-50/50">
+              <span class="text-xs font-bold text-rose-800 uppercase tracking-wider">Lotes Vencidos</span>
+              <div class="text-3xl font-extrabold text-rose-700">{{ lotesVencidos() }} lote(s)</div>
+              <p class="text-[11px] text-rose-600">Excluidos de venta</p>
+            </div>
+          </div>
+
+          <!-- Alerta de Lotes Próximos a Vencer (< 3 meses) -->
+          @if (lotesEnDeadZone().length > 0) {
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-6 sm:p-8 space-y-4 shadow-xs">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-full bg-amber-200 text-amber-900 flex items-center justify-center font-black text-sm">⚠️</span>
+                  <div>
+                    <h4 class="font-extrabold text-slate-900 text-base">Alerta Sanitaria: Lotes a Menos de 3 Meses de Caducar</h4>
+                    <p class="text-xs text-slate-600">Normativa de dispensación: Venta por caja sellada bloqueada para habilitar fraccionamiento.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                @for (lote of lotesEnDeadZone(); track lote.loteId) {
+                  <div class="bg-white p-4 rounded-2xl border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="font-bold text-slate-900 text-sm">{{ lote.productoNombre }}</span>
+                        <span class="font-mono text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold">{{ lote.codigoLote }}</span>
+                        <span class="text-xs font-extrabold text-rose-600">Vence en {{ lote.diasRestantes }} días ({{ lote.fechaVencimiento }})</span>
+                      </div>
+                      <p class="text-xs text-slate-500 mt-1">
+                        Stock: <strong>{{ lote.cantidad }} unidades</strong>. 
+                        Ubicación: <strong>{{ lote.lugarGuardado }}</strong>.
+                        @if (lote.fraccionado) {
+                          <span class="text-emerald-700 font-bold ml-1">✓ Lote transferido a fraccionamiento en consultorios Cesfam.</span>
+                        } @else {
+                          <span class="text-amber-800 font-bold ml-1">⛔ Venta por caja bloqueada en mostrador.</span>
+                        }
+                      </p>
+                    </div>
+
+                    <div>
+                      @if (!lote.fraccionado) {
+                        <button (click)="fraccionarLote(lote.loteId)"
+                                class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition shadow flex items-center gap-1.5 cursor-pointer">
+                          <span>Habilitar Fraccionamiento</span>
+                        </button>
+                      } @else {
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-xl border border-emerald-300">
+                          Fraccionamiento Activo
+                        </span>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+
+          <!-- Tabla Completa de Lotes con Botón de Edición -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Control de Lotes e Inventario</h3>
+                <p class="text-xs text-slate-500">Dispensación priorizada por vencimiento más próximo y registro de estanterías.</p>
+              </div>
+
+              <button (click)="reiniciarDatosDemo()" class="bg-[#5b4f96] hover:bg-[#4d3f8a] text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow inline-flex items-center gap-1.5 cursor-pointer">
+                <span>Restaurar Stock de Prueba</span>
+              </button>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-left text-xs text-slate-700">
+                <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] font-bold border-b border-slate-200">
+                  <tr>
+                    <th class="px-4 py-3.5">Medicamento</th>
+                    <th class="px-4 py-3.5">Código Lote</th>
+                    <th class="px-4 py-3.5 text-center">Stock</th>
+                    <th class="px-4 py-3.5">Vencimiento</th>
+                    <th class="px-4 py-3.5">Días</th>
+                    <th class="px-4 py-3.5">Lugar de Guardado</th>
+                    <th class="px-4 py-3.5">Prioridad de Salida</th>
+                    <th class="px-4 py-3.5 text-center">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  @for (lote of lotes(); track lote.loteId) {
+                    <tr [ngClass]="{
+                          'bg-emerald-50/80 font-bold': lote.esProximoAVencer,
+                          'bg-rose-50/60 text-slate-400': lote.vencido
+                        }">
+                      <td class="px-4 py-3 font-bold text-slate-900">
+                        {{ lote.productoNombre }}
+                        <span class="block text-[11px] font-normal text-slate-500">{{ lote.principioActivo }}</span>
+                      </td>
+                      <td class="px-4 py-3 font-mono text-slate-800">{{ lote.codigoLote }}</td>
+                      <td class="px-4 py-3 text-center font-mono font-extrabold text-sm">{{ lote.cantidad }}</td>
+                      <td class="px-4 py-3 font-mono text-slate-600">{{ lote.fechaVencimiento }}</td>
+                      <td class="px-4 py-3 font-mono">
+                        @if (lote.vencido) {
+                          <span class="text-rose-600 font-bold">Vencido</span>
+                        } @else if (lote.enDeadZone) {
+                          <span class="text-amber-800 font-bold bg-amber-100 px-2 py-0.5 rounded">&lt; 90d</span>
+                        } @else {
+                          <span>{{ lote.diasRestantes }}d</span>
+                        }
+                      </td>
+                      <td class="px-4 py-3">
+                        <span class="font-medium text-slate-700 text-[11px]">{{ lote.lugarGuardado || 'Bodega Central' }}</span>
+                      </td>
+                      <td class="px-4 py-3">
+                        @if (lote.vencido) {
+                          <span class="inline-flex items-center gap-1 bg-rose-100 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                            Excluido de venta
+                          </span>
+                        } @else if (lote.esProximoAVencer) {
+                          <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-900 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-300">
+                            ★ Prioridad de Despacho
+                          </span>
+                        } @else {
+                          <span class="inline-flex items-center gap-1 bg-blue-50 text-blue-800 text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                            Elegible siguiente
+                          </span>
+                        }
+                      </td>
+                      <td class="px-4 py-3 text-center">
+                        <div class="flex items-center justify-center gap-1.5">
+                          <!-- Botón Editar Medicamento -->
+                          <button (click)="abrirModalEditarMedicamento(lote)"
+                                  title="Editar información de este medicamento"
+                                  class="text-[10px] font-bold px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition cursor-pointer">
+                            Editar
+                          </button>
+
+                          <!-- Botón Fraccionar si está en Dead Zone -->
+                          @if (lote.enDeadZone && !lote.vencido) {
+                            <button (click)="fraccionarLote(lote.loteId)"
+                                    [disabled]="lote.fraccionado"
+                                    class="text-[10px] font-bold px-2.5 py-1 rounded-lg transition"
+                                    [ngClass]="lote.fraccionado ? 'bg-slate-100 text-slate-400' : 'bg-amber-600 hover:bg-amber-700 text-white cursor-pointer'">
+                              {{ lote.fraccionado ? 'Fraccionado' : 'Fraccionar' }}
+                            </button>
+                          }
+                        </div>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        }
+
+      </div>
+    }
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA: VALIDACIÓN DE RECETAS (INDICA CLARAMENTE QUÉ DOCTOR FUE)     -->
+    <!-- ===================================================================== -->
+    @if (tabActiva() === 'recetas' && esQuimico()) {
+      <div class="space-y-6 animate-in fade-in duration-150">
+        
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <span class="text-xs font-bold text-[#5b4f96] uppercase tracking-wider bg-[#ece8f6] px-3 py-1 rounded-full">
+                Supervisión Farmacéutica
+              </span>
+              <h3 class="text-xl font-extrabold text-slate-900 mt-2">Validación de Recetas Médicas Digitales</h3>
+              <p class="text-xs text-slate-500">Revisión farmacéutica de prescripciones médicas. Identificación obligatoria del médico prescriptor.</p>
+            </div>
+            
+            <div class="flex items-center gap-2">
+              <span class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-xl">
+                Dra. Marcela Paz • QF Reg. 4821
+              </span>
+            </div>
+          </div>
+
+          <!-- Listado de Recetas Médicas -->
+          <div class="space-y-4">
+            @for (r of recetas(); track r.id) {
+              <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-indigo-300 transition">
+                
+                <div class="space-y-2.5">
+                  <div class="flex items-center gap-3 flex-wrap">
+                    <span class="font-mono font-extrabold text-base text-[#1e295b] bg-[#ece8f6] px-2.5 py-1 rounded-xl">
+                      {{ r.folio }}
+                    </span>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full"
+                          [ngClass]="{
+                            'bg-amber-100 text-amber-900 border border-amber-300': r.estado === 'PENDIENTE',
+                            'bg-emerald-100 text-emerald-900 border border-emerald-300': r.estado === 'APROBADA',
+                            'bg-rose-100 text-rose-900 border border-rose-300': r.estado === 'RECHAZADA'
+                          }">
+                      {{ r.estado === 'PENDIENTE' ? 'Pendiente de Revisión' : r.estado === 'APROBADA' ? 'Receta Aprobada' : 'Receta Rechazada' }}
+                    </span>
+                    <span class="text-xs text-slate-400 font-mono">Fecha de Emisión: {{ r.fechaEmision }}</span>
+                  </div>
+
+                  <!-- IDENTIFICACIÓN DESTACADA DEL DOCTOR PRESCRIPTOR -->
+                  <div class="bg-blue-50/70 border border-blue-200 p-3 rounded-xl flex items-center gap-3 text-xs">
+                    <div class="w-8 h-8 rounded-full bg-[#1e295b] text-white flex items-center justify-center font-bold shrink-0">
+                      👨‍⚕️
+                    </div>
+                    <div>
+                      <span class="text-[10px] text-blue-700 font-bold uppercase tracking-wider block">Médico Prescriptor Verificado:</span>
+                      <p class="font-extrabold text-slate-900 text-sm">{{ r.medicoPrescriptor }}</p>
+                      <p class="text-[11px] text-slate-600">{{ r.institucion }}</p>
+                    </div>
+                  </div>
+
+                  <div class="text-xs text-slate-700 space-y-1">
+                    <p class="font-bold text-slate-900 text-sm">
+                      Paciente: {{ r.pacienteNombre }} <span class="text-slate-400 font-mono">({{ r.pacienteRut }})</span>
+                    </p>
+                    <p>
+                      Fármaco Prescrito: <strong class="text-[#1e295b] text-sm">{{ r.medicamento }}</strong> 
+                      <span class="text-slate-500">({{ r.principioActivo }})</span>
+                    </p>
+                    <p class="text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100">
+                      <strong>Posología e Indicación:</strong> {{ r.dosis }}
+                    </p>
+                    @if (r.observaciones) {
+                      <p class="text-[11px] text-slate-500 italic">
+                        Observación: {{ r.observaciones }}
+                      </p>
+                    }
+                  </div>
+                </div>
+
+                <!-- Botones de Validación Farmacéutica -->
+                <div class="flex flex-col gap-2 shrink-0">
+                  @if (r.estado === 'PENDIENTE') {
+                    <button (click)="validarReceta(r.id, 'APROBADA')"
+                            class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-xs flex items-center gap-1.5 cursor-pointer">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                      </svg>
+                      <span>Aprobar Receta (Firma QF)</span>
+                    </button>
+
+                    <button (click)="validarReceta(r.id, 'RECHAZADA')"
+                            class="bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                      </svg>
+                      <span>Rechazar Receta</span>
+                    </button>
+                  } @else {
+                    <div class="text-right space-y-1">
+                      <span class="text-xs text-slate-400 font-medium block">Validada por:</span>
+                      <span class="text-xs font-bold text-slate-800 block">{{ r.quimicoRevisor || 'Dra. Marcela Paz' }}</span>
+                      <span class="text-[11px] text-emerald-700 font-semibold block">Médico: {{ r.medicoPrescriptor }}</span>
+                      <button (click)="validarReceta(r.id, 'PENDIENTE')"
+                              class="text-[10px] text-indigo-600 hover:underline cursor-pointer block mt-1">
+                        Reabrir para revisión
+                      </button>
+                    </div>
+                  }
+                </div>
+
+              </div>
+            }
           </div>
         </div>
 
       </div>
     }
 
-    <!-- --------------------------------------------------------------------- -->
-    <!-- PESTAÑA 3: BALANCES FINANCIEROS Y AHORRO                              -->
-    <!-- --------------------------------------------------------------------- -->
-    @if (tabActiva() === 'balances') {
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA: BALANCES Y AHORRO MUNICIPAL (SOLO QUÍMICO FARMACÉUTICO)      -->
+    <!-- ===================================================================== -->
+    @if (tabActiva() === 'balances' && esQuimico()) {
       <div class="space-y-6 animate-in fade-in duration-150">
         
         <!-- KPI Balances -->
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-1">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-1">
             <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Ventas Comunales (Mes)</span>
             <div class="text-3xl font-extrabold text-[#1e295b]">$4.890.000</div>
-            <p class="text-[11px] text-slate-400">A precio de costo comunal</p>
+            <p class="text-[11px] text-slate-400">A precio de costo social</p>
           </div>
 
-          <div class="bg-white rounded-2xl p-5 border border-emerald-200 shadow-sm space-y-1 bg-emerald-50/50">
+          <div class="bg-white rounded-2xl p-5 border border-emerald-200 shadow-xs space-y-1 bg-emerald-50/50">
             <span class="text-xs font-bold text-emerald-800 uppercase tracking-wider">Ahorro Promedio Vecinos</span>
             <div class="text-3xl font-extrabold text-emerald-700">74% de Ahorro</div>
-            <p class="text-[11px] text-emerald-600">$8.450.000 ahorrados vs farmacias de cadena</p>
+            <p class="text-[11px] text-emerald-600">$8.450.000 vs farmacias privadas</p>
           </div>
 
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-1">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-1">
             <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Subsidio Municipal Cormup</span>
             <div class="text-3xl font-extrabold text-[#5b4f96]">$3.200.000</div>
             <p class="text-[11px] text-slate-400">Financiamiento Dirección de Salud</p>
           </div>
 
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-1">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-1">
             <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Transacciones Realizadas</span>
             <div class="text-3xl font-extrabold text-slate-800">1.842 op.</div>
-            <p class="text-[11px] text-slate-400">En canal presencial y despacho</p>
+            <p class="text-[11px] text-slate-400">Canal presencial y despacho</p>
           </div>
         </div>
 
         <!-- Comparativa de Precios con Cadenas Comerciales -->
-        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
-          <h3 class="text-lg font-extrabold text-slate-900">Comparativa de Precios: Farmacia Comunitaria vs Cadenas Comerciales</h3>
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-4">
+          <h3 class="text-lg font-extrabold text-slate-900">Comparativa de Precios: Farmacia Comunitaria vs Cadenas Privadas</h3>
           <p class="text-xs text-slate-500">Diferencial de precios demostrable para la comunidad de Peñalolén.</p>
 
           <div class="overflow-x-auto rounded-2xl border border-slate-200 text-xs">
@@ -489,16 +1182,15 @@
       </div>
     }
 
-    <!-- --------------------------------------------------------------------- -->
-    <!-- PESTAÑA 4: ESTADÍSTICAS COMUNITARIAS                                  -->
-    <!-- --------------------------------------------------------------------- -->
-    @if (tabActiva() === 'estadisticas') {
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA: ESTADÍSTICAS COMUNITARIAS (SOLO QUÍMICO FARMACÉUTICO)        -->
+    <!-- ===================================================================== -->
+    @if (tabActiva() === 'estadisticas' && esQuimico()) {
       <div class="space-y-6 animate-in fade-in duration-150">
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           
-          <!-- Canal de Atención (Diagnóstico 2025 del Informe) -->
-          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-4">
             <h3 class="text-base font-extrabold text-slate-900">Distribución por Canales de Atención</h3>
             <p class="text-xs text-slate-500">Diagnóstico municipal de Farmacia Comunitaria de Peñalolén.</p>
 
@@ -525,12 +1217,11 @@
             </div>
 
             <p class="text-[11px] text-slate-500 pt-2 border-t border-slate-100">
-              Meta 2026: Incrementar la digitalización para que el 35% de los vecinos use despacho a domicilio.
+              Proyección 2026: Ampliar la cobertura de reparto comunal al 35% de los vecinos.
             </p>
           </div>
 
-          <!-- Distribución por Macrosectores -->
-          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-4">
             <h3 class="text-base font-extrabold text-slate-900">Demanda por Macrosectores de Peñalolén</h3>
             <p class="text-xs text-slate-500">Distribución territorial de solicitudes de medicamentos.</p>
 
@@ -572,77 +1263,72 @@
       </div>
     }
 
-    <!-- --------------------------------------------------------------------- -->
-    <!-- PESTAÑA 5: NUEVA SOLICITUD DE DESPACHO                                -->
-    <!-- --------------------------------------------------------------------- -->
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA: NUEVA SOLICITUD MANUAL                                       -->
+    <!-- ===================================================================== -->
     @if (tabActiva() === 'nuevo-despacho') {
       <div class="max-w-2xl mx-auto animate-in fade-in duration-150">
         
-        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-5">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-5">
           <div class="border-b border-slate-100 pb-4">
             <h3 class="text-xl font-extrabold text-slate-900">Ingresar Solicitud de Despacho Manual</h3>
-            <p class="text-xs text-slate-500 mt-1">Registra una orden de reparto para vecinos que compran en caja o por teléfono.</p>
+            <p class="text-xs text-slate-500 mt-1">Registra una orden de reparto para vecinos que compran en caja o por vía telefónica.</p>
           </div>
 
           @if (despachoGuardado()) {
             <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center space-y-4">
-              <div class="w-12 h-12 bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center mx-auto shadow-sm">
+              <div class="w-12 h-12 bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center mx-auto shadow-xs">
                 <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
                 </svg>
               </div>
-              <h4 class="font-extrabold text-slate-900">¡Solicitud de Despacho Registrada!</h4>
-              <p class="text-xs text-slate-600">El reparto ha sido asignado a la ruta correspondiente.</p>
-              <button (click)="limpiarFormulario()" class="bg-[#1e295b] text-white text-xs font-bold py-2.5 px-6 rounded-xl shadow">
+              <h4 class="font-extrabold text-slate-900">¡Solicitud Registrada con Éxito!</h4>
+              <p class="text-xs text-slate-600">El pedido ha sido programado en la ruta correspondiente.</p>
+              <button (click)="limpiarFormulario()" class="bg-[#1e295b] text-white text-xs font-bold py-2.5 px-6 rounded-xl shadow cursor-pointer">
                 Ingresar otro despacho
               </button>
             </div>
           } @else {
             <form (submit)="registrarNuevoDespacho($event)" class="space-y-4 text-xs">
-              
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block font-bold text-slate-700 mb-1">Folio de Farmacia</label>
-                  <input type="text" [(ngModel)]="nuevoFolio" name="folio" placeholder="DEMO-001" class="w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl font-mono font-bold outline-none">
-                </div>
-                <div>
-                  <label class="block font-bold text-slate-700 mb-1">RUT Vecino</label>
-                  <input type="text" [(ngModel)]="nuevoRut" name="rut" placeholder="11.111.111-1" class="w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl font-mono outline-none">
-                </div>
-              </div>
-
               <div>
                 <label class="block font-bold text-slate-700 mb-1">Nombre Completo del Vecino</label>
-                <input type="text" [(ngModel)]="nuevoNombre" name="nombre" placeholder="Juan Pérez González" class="w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl outline-none">
+                <input type="text" [ngModel]="nuevoNombre()" (ngModelChange)="nuevoNombre.set($event)" name="nom" required class="w-full px-4 py-2 border rounded-xl outline-none focus:ring-2 focus:ring-[#1e295b]/20">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">RUT Vecino</label>
+                  <input type="text" [ngModel]="nuevoRut()" (ngModelChange)="nuevoRut.set($event)" name="rut" required class="w-full px-4 py-2 border rounded-xl outline-none focus:ring-2 focus:ring-[#1e295b]/20">
+                </div>
+
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Macrosector de Peñalolén</label>
+                  <select [ngModel]="nuevoSector()" (ngModelChange)="nuevoSector.set($event)" name="sec" class="w-full px-4 py-2 border rounded-xl outline-none bg-slate-50 cursor-pointer">
+                    <option value="alto">Peñalolén Alto (Sector Cordillera)</option>
+                    <option value="nuevo">Peñalolén Nuevo (Sector Central)</option>
+                    <option value="san_luis">San Luis (Sector Poniente)</option>
+                  </select>
+                </div>
               </div>
 
               <div>
                 <label class="block font-bold text-slate-700 mb-1">Dirección de Entrega</label>
-                <input type="text" [(ngModel)]="nuevaDireccion" name="direccion" placeholder="Ej. Diagonal Las Torres 1234, Peñalolén" required class="w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl outline-none">
+                <input type="text" [ngModel]="nuevaDireccion()" (ngModelChange)="nuevaDireccion.set($event)" name="dir" placeholder="Ej: Diagonal Las Torres 1234" required class="w-full px-4 py-2 border rounded-xl outline-none focus:ring-2 focus:ring-[#1e295b]/20">
               </div>
 
               <div>
-                <label class="block font-bold text-slate-700 mb-1">Macrosector Logístico</label>
-                <select [(ngModel)]="nuevoSector" name="sector" class="w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl outline-none">
-                  <option value="alto">Peñalolén Alto (Sector Cordillera)</option>
-                  <option value="nuevo">Peñalolén Nuevo (Sector Central)</option>
-                  <option value="san_luis">San Luis (Sector Poniente)</option>
-                </select>
+                <label class="block font-bold text-slate-700 mb-1">Indicaciones Adicionales (Opcional)</label>
+                <input type="text" [ngModel]="nuevasIndicaciones()" (ngModelChange)="nuevasIndicaciones.set($event)" name="ind" placeholder="Ej: Timbre 4B, casa de reja blanca" class="w-full px-4 py-2 border rounded-xl outline-none focus:ring-2 focus:ring-[#1e295b]/20">
               </div>
 
-              <div>
-                <label class="block font-bold text-slate-700 mb-1">Indicaciones de Entrega (Opcional)</label>
-                <textarea [(ngModel)]="nuevasIndicaciones" name="indicaciones" rows="2" placeholder="Ej. Timbre 4B, dejar con conserje..." class="w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl outline-none"></textarea>
-              </div>
-
-              <div class="pt-2">
-                <button type="submit" class="w-full bg-[#1e295b] hover:bg-[#16224f] text-white font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider transition shadow">
-                  Confirmar y Asignar Ruta de Reparto
+              <div class="pt-3">
+                <button type="submit" class="w-full bg-[#1e295b] hover:bg-[#151f49] text-white font-bold py-3 rounded-xl transition shadow cursor-pointer text-sm">
+                  Registrar Solicitud en la Ruta
                 </button>
               </div>
-
             </form>
           }
+
         </div>
 
       </div>
@@ -650,21 +1336,191 @@
 
   </main>
 
-  <!-- Toast de Notificaciones -->
+  <!-- ========================================================================= -->
+  <!-- 4. MODAL PARA AGREGAR O EDITAR MEDICAMENTO EN BODEGA (QF)                  -->
+  <!-- ========================================================================= -->
+  @if (modalMedicamentoAbierto()) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
+      <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-8 space-y-5 animate-in zoom-in-95 max-h-[90vh] overflow-y-auto">
+        
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#ece8f6] text-[#1e295b] flex items-center justify-center font-bold">
+              💊
+            </span>
+            <div>
+              <h4 class="font-extrabold text-slate-900 text-base">
+                {{ modoEdicion() ? 'Editar Medicamento en Bodega' : 'Agregar Nuevo Medicamento al Catálogo' }}
+              </h4>
+              <p class="text-xs text-slate-500">Gestión farmacéutica oficial Cormup Peñalolén.</p>
+            </div>
+          </div>
+          <button (click)="modalMedicamentoAbierto.set(false)" class="text-slate-400 hover:text-slate-600 font-bold text-sm cursor-pointer">✕</button>
+        </div>
+
+        <form (submit)="$event.preventDefault(); guardarMedicamento()" class="space-y-4 text-xs">
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Nombre Comercial *</label>
+              <input type="text" [ngModel]="medNombre()" (ngModelChange)="medNombre.set($event)" name="mNom" placeholder="Ej: Atorvastatina 20mg" required class="w-full px-3.5 py-2 border rounded-xl outline-none focus:ring-2 focus:ring-[#1e295b]/20">
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Principio Activo *</label>
+              <input type="text" [ngModel]="medPrincipioActivo()" (ngModelChange)="medPrincipioActivo.set($event)" name="mPa" placeholder="Ej: Atorvastatina Cálcica" required class="w-full px-3.5 py-2 border rounded-xl outline-none focus:ring-2 focus:ring-[#1e295b]/20">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Presentación</label>
+              <input type="text" [ngModel]="medPresentacion()" (ngModelChange)="medPresentacion.set($event)" name="mPres" placeholder="Ej: Caja 30 comp" class="w-full px-3.5 py-2 border rounded-xl outline-none focus:ring-2 focus:ring-[#1e295b]/20">
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Precio Comunal ($)</label>
+              <input type="number" [ngModel]="medPrecio()" (ngModelChange)="medPrecio.set($event)" name="mPre" required min="100" class="w-full px-3.5 py-2 border rounded-xl outline-none focus:ring-2 focus:ring-[#1e295b]/20">
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Categoría</label>
+              <select [ngModel]="medCategoria()" (ngModelChange)="medCategoria.set($event)" name="mCat" class="w-full px-3.5 py-2 border rounded-xl outline-none bg-slate-50 cursor-pointer">
+                <option value="General">General</option>
+                <option value="Cardiovascular">Cardiovascular</option>
+                <option value="Crónicos">Crónicos</option>
+                <option value="Analgésicos">Analgésicos</option>
+                <option value="Antibióticos">Antibióticos</option>
+                <option value="Respiratorio">Respiratorio</option>
+                <option value="Digestivo">Digestivo</option>
+                <option value="Infantil">Infantil</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Código de Lote</label>
+              <input type="text" [ngModel]="medCodigoLote()" (ngModelChange)="medCodigoLote.set($event)" name="mLot" placeholder="Ej: LOTE-ATO-2027" class="w-full px-3.5 py-2 border rounded-xl outline-none font-mono text-xs">
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Stock de Unidades</label>
+              <input type="number" [ngModel]="medCantidad()" (ngModelChange)="medCantidad.set($event)" name="mCant" min="0" class="w-full px-3.5 py-2 border rounded-xl outline-none font-mono">
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Fecha de Vencimiento</label>
+              <input type="date" [ngModel]="medFechaVencimiento()" (ngModelChange)="medFechaVencimiento.set($event)" name="mFec" class="w-full px-3.5 py-2 border rounded-xl outline-none font-mono">
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Lugar de Guardado en Bodega</label>
+            <input type="text" [ngModel]="medLugarGuardado()" (ngModelChange)="medLugarGuardado.set($event)" name="mLug" placeholder="Ej: Estante C-01 • Sector Cardiovascular" class="w-full px-3.5 py-2 border rounded-xl outline-none focus:ring-2 focus:ring-[#1e295b]/20">
+          </div>
+
+          <div class="flex items-center gap-2 pt-2">
+            <input type="checkbox" id="chkReceta" [ngModel]="medRequiereReceta()" (ngModelChange)="medRequiereReceta.set($event)" name="mRec" class="w-4 h-4 rounded text-[#1e295b] cursor-pointer">
+            <label for="chkReceta" class="font-bold text-slate-700 cursor-pointer">
+              Requiere Validación Obligatoria de Receta Médica
+            </label>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+            <button type="button" (click)="modalMedicamentoAbierto.set(false)" class="px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-700 cursor-pointer">
+              Cancelar
+            </button>
+            <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow cursor-pointer">
+              {{ modoEdicion() ? 'Guardar Cambios' : 'Registrar Medicamento' }}
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  }
+
+  <!-- ========================================================================= -->
+  <!-- 5. MODAL DE RECEPCIÓN CONFORME DE ENTREGA                                  -->
+  <!-- ========================================================================= -->
+  @if (modalEntregaAbierto() && despachoParaEntregar(); as d) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
+      <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 p-6 space-y-4 animate-in zoom-in-95">
+        
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">✓</span>
+            <div>
+              <h4 class="font-extrabold text-slate-900 text-base">Recepción Conforme de Entrega</h4>
+              <p class="text-xs text-slate-500">Folio: <strong>{{ d.folio }}</strong></p>
+            </div>
+          </div>
+          <button (click)="modalEntregaAbierto.set(false)" class="text-slate-400 hover:text-slate-600 font-bold text-sm cursor-pointer">✕</button>
+        </div>
+
+        <div class="text-xs space-y-3">
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1">
+            <p><strong>Destinatario:</strong> {{ d.nombreCliente }}</p>
+            <p><strong>Dirección:</strong> {{ d.datosDespacho?.direccion }}</p>
+            <p><strong>Total:</strong> {{ formatearPrecio(d.total) }}</p>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Nombre de quien Recibe:</label>
+            <input type="text" [ngModel]="nombreReceptor()" (ngModelChange)="nombreReceptor.set($event)" class="w-full px-3 py-2 border rounded-xl outline-none text-xs">
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">RUT de quien Recibe:</label>
+            <input type="text" [ngModel]="rutReceptor()" (ngModelChange)="rutReceptor.set($event)" class="w-full px-3 py-2 border rounded-xl outline-none text-xs">
+          </div>
+
+          <!-- Firma Digital de Recepción -->
+          <div class="space-y-1">
+            <label class="block font-bold text-slate-700">Firma de Recepción:</label>
+            <div (click)="firmaDigitalRegistrada.set(true)" 
+                 class="h-20 bg-slate-50 border-2 border-dashed rounded-xl flex items-center justify-center cursor-pointer transition"
+                 [ngClass]="firmaDigitalRegistrada() ? 'border-emerald-500 bg-emerald-50/50' : 'border-slate-300 hover:bg-slate-100'">
+              @if (firmaDigitalRegistrada()) {
+                <span class="text-emerald-700 font-bold text-xs flex items-center gap-1.5 font-mono">
+                  ✓ Firma validada en pantalla ({{ nombreReceptor() }})
+                </span>
+              } @else {
+                <span class="text-slate-400 text-xs">Haga clic aquí para estampar firma de recepción</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button (click)="modalEntregaAbierto.set(false)" class="px-4 py-2 text-xs font-bold text-slate-500 hover:text-slate-700 cursor-pointer">
+            Cancelar
+          </button>
+          <button (click)="confirmarEntregaModal()" 
+                  class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow cursor-pointer">
+            Confirmar y Finalizar Entrega
+          </button>
+        </div>
+
+      </div>
+    </div>
+  }
+
+  <!-- ========================================================================= -->
+  <!-- 6. NOTIFICACIONES TOAST FLOTANTES                                         -->
+  <!-- ========================================================================= -->
   @if (toast(); as t) {
-    <div class="fixed bottom-6 right-6 z-50 p-4 rounded-2xl shadow-xl border text-xs font-bold flex items-center gap-2.5 animate-in slide-in-from-bottom-5 duration-200"
-         [ngClass]="t.tipo === 'exito' ? 'bg-[#1e295b] text-white border-blue-400' : 'bg-rose-900 text-white border-rose-500'">
-      @if (t.tipo === 'exito') {
-        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-        </svg>
-      } @else {
-        <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-        </svg>
-      }
-      <span>{{ t.texto }}</span>
-      <button (click)="toast.set(null)" class="text-white/60 hover:text-white font-bold ml-2 cursor-pointer">✕</button>
+    <div class="fixed bottom-6 right-6 z-50 animate-in slide-in-from-bottom-2 fade-in">
+      <div class="px-5 py-3 rounded-2xl shadow-xl text-xs font-bold text-white flex items-center gap-2"
+           [ngClass]="{
+             'bg-emerald-800 border border-emerald-600': t.tipo === 'exito',
+             'bg-rose-800 border border-rose-600': t.tipo === 'error',
+             'bg-[#1e295b] border border-[#293774]': t.tipo === 'info'
+           }">
+        <span>{{ t.texto }}</span>
+      </div>
     </div>
   }
 

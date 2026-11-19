@@ -74,6 +74,55 @@ app.get("/api/productos/:id", (req: Request, res: Response) => {
   res.json(prod);
 });
 
+// Crear nuevo medicamento (Químico Farmacéutico)
+app.post("/api/productos", (req: Request, res: Response) => {
+  try {
+    const { nombre, principioActivo, presentacion, precio, categoria } = req.body;
+    if (!nombre || !principioActivo || !presentacion) {
+      res.status(400).json({ error: "Nombre, principio activo y presentación son requeridos." });
+      return;
+    }
+    const nuevo = farmaciaService.crearProducto(req.body);
+    res.status(201).json(nuevo);
+  } catch (error: any) {
+    res.status(400).json({ error: error.message || "Error al crear producto." });
+  }
+});
+
+// Editar medicamento existente (Químico Farmacéutico)
+app.put("/api/productos/:id", (req: Request, res: Response) => {
+  try {
+    const id = parseInt(req.params.id, 10);
+    const actualizado = farmaciaService.actualizarProducto(id, req.body);
+    if (!actualizado) {
+      res.status(404).json({ error: "Producto no encontrado." });
+      return;
+    }
+    res.json(actualizado);
+  } catch (error: any) {
+    res.status(400).json({ error: error.message || "Error al actualizar producto." });
+  }
+});
+
+// Importar planilla CSV de inventario y lotes
+app.post("/api/productos/importar-csv", (req: Request, res: Response) => {
+  try {
+    const { registros } = req.body;
+    if (!registros || !Array.isArray(registros)) {
+      res.status(400).json({ error: "Se requiere un arreglo de registros para importar." });
+      return;
+    }
+    const resultado = farmaciaService.importarLotesCSV(registros);
+    res.json({
+      exito: true,
+      mensaje: `Planilla procesada con éxito: ${resultado.agregados} medicamentos agregados, ${resultado.actualizados} actualizados.`,
+      ...resultado,
+    });
+  } catch (error: any) {
+    res.status(400).json({ error: error.message || "Error al importar planilla CSV." });
+  }
+});
+
 // HU-03: Consulta de inventario por lotes y estado FEFO para Químico Farmacéutico
 app.get("/api/lotes", (req: Request, res: Response) => {
   const lotes = farmaciaService.obtenerInventarioLotes();
@@ -154,6 +203,46 @@ app.get("/api/pedidos/:folio", (req: Request, res: Response) => {
     return;
   }
   res.json(pedido);
+});
+
+// HU-03: Gestión de Recetas Médicas para Químico Farmacéutico
+app.get("/api/recetas", (req: Request, res: Response) => {
+  res.json(farmaciaService.obtenerRecetas());
+});
+
+app.patch("/api/recetas/:id/validar", (req: Request, res: Response) => {
+  const id = parseInt(req.params.id, 10);
+  const { estado, quimico, observaciones } = req.body;
+  if (!estado || !["APROBADA", "RECHAZADA", "PENDIENTE"].includes(estado)) {
+    res.status(400).json({ error: "El estado debe ser 'APROBADA', 'RECHAZADA' o 'PENDIENTE'." });
+    return;
+  }
+  const receta = farmaciaService.validarReceta(
+    id,
+    estado,
+    quimico || "Dra. Marcela Paz • QF Reg. 4821",
+    observaciones
+  );
+  if (!receta) {
+    res.status(404).json({ error: "Receta no encontrada." });
+    return;
+  }
+  res.json({
+    exito: true,
+    mensaje: `Receta ${receta.folio} ha sido ${estado === "APROBADA" ? "aprobada" : "rechazada"}.`,
+    receta,
+  });
+});
+
+// HU-03: Fraccionar lote en Dead Zone (< 3 meses)
+app.patch("/api/lotes/:id/fraccionar", (req: Request, res: Response) => {
+  const id = parseInt(req.params.id, 10);
+  const resultado = farmaciaService.fraccionarLote(id);
+  if (!resultado.exito) {
+    res.status(404).json(resultado);
+    return;
+  }
+  res.json(resultado);
 });
 
 // Endpoint para reiniciar datos de la demo para repetir las pruebas P-01 a P-04

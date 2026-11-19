@@ -4,183 +4,179 @@
   <!-- ========================================================================= -->
   <!-- 1. HEADER INSTITUCIONAL AZUL MARINO (IMÁGENES 1, 3 Y 4)                  -->
   <!-- ========================================================================= -->
-  <header class="bg-[#1e295b] text-white px-4 sm:px-8 py-3 sm:py-3.5 border-b border-[#293774] shadow-md sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+  <header class="sticky top-0 z-40 shadow-md">
+    <!-- BARRA PRINCIPAL AZUL MARINO (FONDO ENSANCHADO PARA DAR AIRE Y NO VERSE APRETADO) -->
+    <div class="bg-[#1e295b] text-white px-4 sm:px-8 py-5 sm:py-6 border-b border-[#293774]">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
 
-      <!-- LADO IZQUIERDO: LOGO PEÑALOLÉN + LÍNEA DIVISORIA + FARMACIAS COMUNITARIAS -->
-      <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
-        <div (click)="irAHome()" class="flex items-center gap-2.5 sm:gap-3 cursor-pointer group">
-          
-          <!-- Logo oficial de Peñalolén subido por el usuario -->
-          <img src="/logo-penalolen.jpg" 
-               alt="Peñalolén" 
-               class="h-9 sm:h-11 w-auto object-contain shrink-0 group-hover:scale-105 transition rounded">
+        <!-- LADO IZQUIERDO: LOGO PEÑALOLÉN + LÍNEA DIVISORIA + FARMACIAS COMUNITARIAS -->
+        <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+          <div (click)="irAHome()" class="flex items-center gap-2.5 sm:gap-3 cursor-pointer group">
+            
+            <!-- Logo oficial de Peñalolén subido por el usuario -->
+            <img src="/logo-penalolen.jpg" 
+                 alt="Peñalolén" 
+                 class="h-9 sm:h-10 w-auto object-contain shrink-0 group-hover:scale-105 transition rounded">
 
-          <!-- Línea divisoria vertical idéntica a la Imagen 1 -->
-          <div class="h-7 w-[1.5px] bg-white/40"></div>
+            <!-- Línea divisoria vertical idéntica a la Imagen 1 -->
+            <div class="h-7 w-[1.5px] bg-white/40"></div>
 
-          <!-- Texto Institucional con fuente Museo Sans 900 (Mismo tamaño para ambas palabras, achicado según instrucción) -->
-          <div class="leading-[1.1] font-museo text-[10px] sm:text-[11px] text-white tracking-tight uppercase">
-            <div class="font-museo font-black">Farmacias</div>
-            <div class="font-museo font-black">Comunitarias</div>
+            <!-- Texto Institucional con fuente Museo Sans 900 (Mismo tamaño para ambas palabras, achicado según instrucción) -->
+            <div class="leading-[1.1] font-museo text-[10px] sm:text-[11px] text-white tracking-tight uppercase">
+              <div class="font-museo font-black">Farmacias</div>
+              <div class="font-museo font-black">Comunitarias</div>
+            </div>
+          </div>
+
+          <!-- ICONO DE MENÚ PARA CATEGORÍAS (REEMPLAZA LA LUPA DEL HEADER SEGÚN INSTRUCCIÓN) -->
+          <div class="relative ml-1">
+            <button (click)="menuCategoriasAbierto.set(!menuCategoriasAbierto())"
+                    title="Menú de Categorías de Medicamentos"
+                    class="p-1.5 sm:p-2 rounded-xl hover:bg-white/10 transition text-white flex items-center justify-center cursor-pointer">
+              <!-- Icono de Menú Hamburguesa -->
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+            </button>
+
+            <!-- Menú Desplegable flotante de Categorías -->
+            @if (menuCategoriasAbierto()) {
+              <div class="absolute left-0 mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-slate-200 py-3 z-50 text-slate-800 animate-in fade-in duration-150">
+                <div class="px-4 pb-2 mb-2 border-b border-slate-100 flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Especialidades</span>
+                  <button (click)="menuCategoriasAbierto.set(false)" class="text-slate-400 hover:text-slate-600 font-bold text-xs cursor-pointer">✕</button>
+                </div>
+                @for (cat of categorias; track cat.id) {
+                  <button (click)="irACategorias(cat.id)"
+                          class="w-full px-4 py-2.5 text-left text-xs font-semibold hover:bg-slate-50 flex items-center justify-between transition cursor-pointer">
+                    <span>{{ cat.nombre }}</span>
+                    <span class="text-slate-400">→</span>
+                  </button>
+                }
+              </div>
+            }
+          </div>
+
+        </div>
+
+        <!-- CENTRO: CAJA DE BÚSQUEDA (BUSCAR... IDÉNTICA A LA IMAGEN 1) -->
+        <div class="flex-1 max-w-xl mx-2">
+          <div class="relative flex items-center">
+            <input type="text"
+                   [ngModel]="terminoBusqueda()"
+                   (input)="onBuscarInput($event)"
+                   placeholder="Buscar..."
+                   class="w-full px-4 sm:px-5 h-8 sm:h-8.5 bg-[#151f49] text-white placeholder-slate-300 rounded-xl border border-white/30 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-white/50 transition">
+            @if (terminoBusqueda()) {
+              <button (click)="terminoBusqueda.set(''); irAHome()" class="absolute right-2.5 text-slate-300 hover:text-white text-xs font-bold bg-white/10 rounded-full w-5 h-5 flex items-center justify-center cursor-pointer">
+                ✕
+              </button>
+            }
           </div>
         </div>
 
-        <!-- ICONO DE MENÚ PARA CATEGORÍAS (REEMPLAZA LA LUPA DEL HEADER SEGÚN INSTRUCCIÓN) -->
-        <div class="relative ml-1">
-          <button (click)="menuCategoriasAbierto.set(!menuCategoriasAbierto())"
-                  title="Menú de Categorías de Medicamentos"
-                  class="p-2 sm:p-2.5 rounded-xl hover:bg-white/10 transition text-white flex items-center justify-center cursor-pointer">
-            <!-- Icono de Menú Hamburguesa -->
-            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/>
+        <!-- LADO DERECHO: ACCIONES Y PERFIL (BOTONES ADELGAZADOS Y ESTILIZADOS) -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+
+          <!-- 1. BOTÓN DE LOCACIÓN ADELGAZADO (ICONO CUADRADO REDONDEADO ARMONIOSO) -->
+          <button (click)="modalLocacionAbierto.set(true)"
+                  [title]="'Ubicación y Domicilio: ' + direccionDespacho() + ' (' + sectorNombreLegible() + ')'"
+                  class="relative w-8 h-8 sm:w-8.5 sm:h-8.5 bg-white hover:bg-slate-100 rounded-xl flex items-center justify-center text-[#1e295b] transition shadow-xs hover:scale-105 cursor-pointer">
+            <svg class="w-4 h-4 text-[#1e295b]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
             </svg>
           </button>
 
-          <!-- Menú Desplegable flotante de Categorías -->
-          @if (menuCategoriasAbierto()) {
-            <div class="absolute left-0 mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-slate-200 py-3 z-50 text-slate-800 animate-in fade-in duration-150">
-              <div class="px-4 pb-2 mb-2 border-b border-slate-100 flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Especialidades</span>
-                <button (click)="menuCategoriasAbierto.set(false)" class="text-slate-400 hover:text-slate-600 font-bold text-xs cursor-pointer">✕</button>
-              </div>
-              @for (cat of categorias; track cat.id) {
-                <button (click)="irACategorias(cat.id)"
-                        class="w-full px-4 py-2.5 text-left text-xs font-semibold hover:bg-slate-50 flex items-center justify-between transition cursor-pointer">
-                  <span>{{ cat.nombre }}</span>
-                  <span class="text-slate-400">→</span>
-                </button>
-              }
-            </div>
-          }
-        </div>
-
-      </div>
-
-      <!-- CENTRO: CAJA DE BÚSQUEDA (BUSCAR... IDÉNTICA A LA IMAGEN 1) -->
-      <div class="flex-1 max-w-xl mx-2">
-        <div class="relative">
-          <input type="text"
-                 [ngModel]="terminoBusqueda()"
-                 (input)="onBuscarInput($event)"
-                 placeholder="Buscar..."
-                 class="w-full px-4 sm:px-5 py-2 sm:py-2.5 bg-[#151f49] text-white placeholder-slate-300 rounded-xl border border-white/30 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-white/50 transition">
-          @if (terminoBusqueda()) {
-            <button (click)="terminoBusqueda.set(''); irAHome()" class="absolute right-3.5 top-2.5 text-slate-300 hover:text-white text-xs font-bold bg-white/10 rounded-full w-5 h-5 flex items-center justify-center cursor-pointer">
-              ✕
-            </button>
-          }
-        </div>
-      </div>
-
-      <!-- LADO DERECHO: ACCIONES Y PERFIL (SIN BOTÓN "MIS ENTREGAS" SEGÚN INSTRUCCIÓN) -->
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-
-        <!-- 1. ICONO DE LOCACIÓN (PERMITE CAMBIAR SECTOR Y DOMICILIO) -->
-        <button (click)="modalLocacionAbierto.set(true)"
-                [title]="'Ubicación y Domicilio: ' + direccionDespacho() + ' (' + sectorNombreLegible() + ')'"
-                class="relative h-10 sm:h-11 px-2.5 sm:px-3 bg-white hover:bg-slate-100 rounded-2xl flex items-center gap-1.5 text-[#1e295b] transition shadow-sm hover:scale-105 cursor-pointer">
-          <svg class="w-5 h-5 shrink-0 text-[#1e295b]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-          </svg>
-          <div class="hidden xl:flex flex-col text-left leading-none max-w-[125px]">
-            <span class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Sector</span>
-            <span class="text-[11px] font-extrabold text-[#1e295b] truncate">{{ sectorNombreLegible() }}</span>
-          </div>
-        </button>
-
-        <!-- 2. ICONO DE PERFIL / INICIAR SESIÓN (AL ENTRAR VA A LA NUEVA VENTANA DE PERFIL ESTILO IMAGEN 2) -->
-        <button (click)="usuarioAutenticado() ? irAPerfil('datos') : modalPerfilAbierto.set(true)"
-                [title]="usuarioAutenticado() ? 'Ir a Mi Perfil (' + usuarioAutenticado()!.nombre + ')' : 'Iniciar Sesión Vecino'"
-                class="relative h-10 sm:h-11 px-3 bg-white hover:bg-slate-100 rounded-2xl flex items-center gap-1.5 text-[#1e295b] transition shadow-sm hover:scale-105 font-bold text-xs cursor-pointer">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-          </svg>
-          @if (usuarioAutenticado(); as user) {
-            <span class="hidden md:inline font-bold truncate max-w-[80px]">Juan P.</span>
-            <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span>
-          } @else {
-            <span class="hidden md:inline font-semibold text-slate-700">Ingresar</span>
-          }
-        </button>
-
-        <!-- 3. BOTÓN DE CARRITO DE COMPRAS -->
-        <button (click)="modalCarritoAbierto.set(true)"
-                title="Ver Carrito y Simular Pago"
-                class="relative w-10 h-10 sm:w-11 sm:h-11 bg-white hover:bg-slate-100 rounded-2xl flex items-center justify-center text-[#1e295b] transition shadow-sm hover:scale-105 cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
-          </svg>
-          @if (cantidadItemsCarrito() > 0) {
-            <span class="absolute -top-1.5 -right-1.5 bg-rose-600 text-white font-extrabold text-[10px] w-5 h-5 rounded-full flex items-center justify-center shadow">
-              {{ cantidadItemsCarrito() }}
-            </span>
-          }
-        </button>
-
-        <!-- 4. BOTÓN DE ADMINISTRADORES: REDIRIGE AL SISTEMA FARMACIAS_DELIVERY (PUERTO 4201) -->
-        <a href="http://localhost:4201"
-           title="Ingresar al Sistema de Administradores y Delivery (farmacias_delivery :4201)"
-           class="hidden md:flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-xs px-3 py-2 sm:py-2.5 rounded-xl border border-white/20 font-semibold transition cursor-pointer">
-          <svg class="w-4 h-4 text-white/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-          </svg>
-          <span>Admin</span>
-        </a>
-
-      </div>
-
-    </div>
-  </header>
-
-  <!-- ========================================================================= -->
-  <!-- 1.1 NUEVO PEDAZO DE HEADER VERDE: SOLO SI INICIÓ SESIÓN Y TIENE ENVÍO     -->
-  <!--      PENDIENTE (COLOR VERDE SALVIA SEGÚN IMAGEN SUBIDA)                   -->
-  <!-- ========================================================================= -->
-  @if (usuarioAutenticado() && envioPendiente(); as envio) {
-    <div class="bg-[#9db190] text-[#1a2d14] px-4 sm:px-8 py-2 sm:py-2.5 border-b border-[#8da180] shadow-xs sticky top-[57px] sm:top-[63px] z-30 animate-in slide-in-from-top-1">
-      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold">
-        
-        <!-- Lado Izquierdo: Icono + Folio + Llegada aproximada + Estado del envío -->
-        <div class="flex items-center gap-2 sm:gap-3 flex-wrap justify-center sm:justify-start">
-          <span class="w-6 h-6 rounded-full bg-white/50 flex items-center justify-center text-[#12220d] shadow-xs shrink-0">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+          <!-- 2. BOTÓN DE PERFIL ADELGAZADO -->
+          <button (click)="usuarioAutenticado() ? irAPerfil('datos') : modalPerfilAbierto.set(true)"
+                  [title]="usuarioAutenticado() ? 'Ir a Mi Perfil (' + usuarioAutenticado()!.nombre + ')' : 'Iniciar Sesión Vecino'"
+                  class="relative h-8 sm:h-8.5 px-2.5 sm:px-3 bg-white hover:bg-slate-100 rounded-xl flex items-center gap-1.5 text-[#1e295b] transition shadow-xs hover:scale-105 font-medium text-xs cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
             </svg>
-          </span>
-          
-          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-            <span class="bg-white/35 text-[#12220d] px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-black uppercase tracking-wider">
-              Envío Folio {{ envio.folio }}
-            </span>
-            <span class="hidden sm:inline text-white/50">•</span>
-            <span class="text-[#13240e]">
-              <strong>Llegada aproximada:</strong> <span class="underline decoration-white/70 font-black">{{ envio.horaEstimada || 'Hoy entre 16:30 y 18:00 hrs' }}</span>
-            </span>
-            <span class="hidden sm:inline text-white/50">•</span>
-            <span class="text-[#1a2e14]">
-              <strong>Estado del envío:</strong> 
-              {{ envio.estadoDespacho === 'EN_RUTA' 
-                  ? 'En ruta hacia ' + (envio.datosDespacho?.sector === 'alto' ? 'Peñalolén Alto' : envio.datosDespacho?.sector === 'nuevo' ? 'Peñalolén Nuevo' : 'San Luis') 
-                  : envio.estadoDespacho === 'EN_PREPARACION' 
-                    ? 'En preparación en Farmacia Central (Av. Grecia 8735)' 
-                    : 'Entregado en domicilio' }}
-            </span>
-          </div>
-        </div>
+            @if (usuarioAutenticado(); as user) {
+              <span class="hidden md:inline font-bold truncate max-w-[80px]">Juan P.</span>
+              <span class="absolute -top-1 -right-1 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></span>
+            } @else {
+              <span class="hidden md:inline font-semibold text-slate-700">Ingresar</span>
+            }
+          </button>
 
-        <!-- Lado Derecho: Enlace directo a Mi Perfil -> Sección Envío -->
-        <button (click)="irAPerfil('envio')"
-                class="shrink-0 bg-white/95 hover:bg-white text-[#1e295b] font-extrabold text-[11px] px-3.5 py-1 rounded-full shadow-xs hover:shadow transition flex items-center gap-1.5 cursor-pointer">
-          <span>Ver seguimiento en Mi Perfil</span>
-          <span>→</span>
-        </button>
+          <!-- 3. BOTÓN DE CARRITO ADELGAZADO -->
+          <button (click)="modalCarritoAbierto.set(true)"
+                  title="Ver Carrito y Simular Pago"
+                  class="relative w-8 h-8 sm:w-8.5 sm:h-8.5 bg-white hover:bg-slate-100 rounded-xl flex items-center justify-center text-[#1e295b] transition shadow-xs hover:scale-105 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            @if (cantidadItemsCarrito() > 0) {
+              <span class="absolute -top-1 -right-1 bg-rose-600 text-white font-black text-[9px] w-4 h-4 rounded-full flex items-center justify-center shadow">
+                {{ cantidadItemsCarrito() }}
+              </span>
+            }
+          </button>
+
+          <!-- 4. BOTÓN DE ADMINISTRADORES ADELGAZADO A LA MISMA ALTURA -->
+          <a href="http://localhost:4201"
+             title="Ingresar al Sistema de Administradores y Delivery (farmacias_delivery :4201)"
+             class="hidden md:flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-xs px-2.5 sm:px-3 h-8 sm:h-8.5 rounded-xl border border-white/20 font-medium transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-white/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>Admin</span>
+          </a>
+
+        </div>
 
       </div>
     </div>
-  }
+
+    <!-- 1.1 NUEVO PEDAZO DE HEADER VERDE: SOLO SI INICIÓ SESIÓN Y TIENE ENVÍO PENDIENTE -->
+    @if (usuarioAutenticado() && envioPendiente(); as envio) {
+      <div class="bg-[#9db190] text-[#1a2d14] px-4 sm:px-8 py-2 sm:py-2.5 border-b border-[#8da180] shadow-xs animate-in slide-in-from-top-1">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold">
+          
+          <!-- Lado Izquierdo: Icono + Folio + Llegada aproximada + Estado del envío -->
+          <div class="flex items-center gap-2 sm:gap-3 flex-wrap justify-center sm:justify-start">
+            <span class="w-6 h-6 rounded-full bg-white/50 flex items-center justify-center text-[#12220d] shadow-xs shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+              </svg>
+            </span>
+            
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+              <span class="bg-white/35 text-[#12220d] px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-black uppercase tracking-wider">
+                Envío Folio {{ envio.folio }}
+              </span>
+              <span class="hidden sm:inline text-white/50">•</span>
+              <span class="text-[#13240e]">
+                <strong>Llegada aproximada:</strong> <span class="underline decoration-white/70 font-black">{{ envio.horaEstimada || 'Hoy entre 16:30 y 18:00 hrs' }}</span>
+              </span>
+              <span class="hidden sm:inline text-white/50">•</span>
+              <span class="text-[#1a2e14]">
+                <strong>Estado del envío:</strong> 
+                {{ envio.estadoDespacho === 'EN_RUTA' 
+                    ? 'En ruta hacia ' + (envio.datosDespacho?.sector === 'alto' ? 'Peñalolén Alto' : envio.datosDespacho?.sector === 'nuevo' ? 'Peñalolén Nuevo' : 'San Luis') 
+                    : envio.estadoDespacho === 'EN_PREPARACION' 
+                      ? 'En preparación en Farmacia Central (Av. Grecia 8735)' 
+                      : 'Entregado en domicilio' }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Lado Derecho: Enlace directo a Mi Perfil -> Sección Envío -->
+          <button (click)="irAPerfil('envio')"
+                  class="shrink-0 bg-white/95 hover:bg-white text-[#1e295b] font-extrabold text-[11px] px-3.5 py-1 rounded-full shadow-xs hover:shadow transition flex items-center gap-1.5 cursor-pointer">
+            <span>Ver seguimiento en Mi Perfil</span>
+            <span>→</span>
+          </button>
+
+        </div>
+      </div>
+    }
+  </header>
 
   <!-- ========================================================================= -->
   <!-- 2. PÁGINA PRINCIPAL / HOME (BASE IMAGEN 1)                                -->
@@ -396,7 +392,7 @@
                   {{ prod.categoria }}
                 </span>
                 @if (prod.requiereReceta) {
-                  <span class="text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded font-bold text-[10px]">
+                  <span class="text-[#92400e] bg-[#fef3c7] border border-[#fde68a]/70 px-2.5 py-0.5 rounded-full font-bold text-[10px] tracking-wide shadow-xs">
                     Receta Médica
                   </span>
                 }
