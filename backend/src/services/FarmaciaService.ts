@@ -20,6 +20,7 @@ export interface LoteData {
   productoId: number;
   fraccionado?: boolean;
   bloqueadoVentaCaja?: boolean;
+  lugarGuardado?: string;
 }
 
 export interface RecetaData {
@@ -77,6 +78,16 @@ export class FarmaciaService {
 
   constructor() {
     this.resetSeedData();
+  }
+
+  private fechaRelativa(dias: number): string {
+    const fecha = new Date();
+    fecha.setHours(0, 0, 0, 0);
+    fecha.setDate(fecha.getDate() + dias);
+    const yyyy = fecha.getFullYear();
+    const mm = String(fecha.getMonth() + 1).padStart(2, "0");
+    const dd = String(fecha.getDate()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}`;
   }
 
   public resetSeedData() {
@@ -178,21 +189,21 @@ export class FarmaciaService {
             id: 101,
             codigoLote: "LOTE-2026-A",
             cantidad: 6,
-            fechaVencimiento: "2026-11-30", // Elegible, vence antes (FEFO #1)
+            fechaVencimiento: this.fechaRelativa(45), // Elegible, vence antes (FEFO #1 y Dead Zone <= 90 días)
             productoId: 1,
           },
           {
             id: 102,
             codigoLote: "LOTE-2027-B",
             cantidad: 4,
-            fechaVencimiento: "2027-08-15", // Elegible, vence después (FEFO #2)
+            fechaVencimiento: this.fechaRelativa(240), // Elegible, vence después (FEFO #2)
             productoId: 1,
           },
           {
             id: 103,
             codigoLote: "LOTE-2025-V",
             cantidad: 5,
-            fechaVencimiento: "2025-05-10", // VENCIDO -> Excluido de venta según HU-03
+            fechaVencimiento: this.fechaRelativa(-180), // VENCIDO -> Excluido de venta según HU-03
             productoId: 1,
           },
         ],
@@ -213,7 +224,7 @@ export class FarmaciaService {
             id: 201,
             codigoLote: "LOTE-IBU-AGOTADO",
             cantidad: 0,
-            fechaVencimiento: "2027-01-01",
+            fechaVencimiento: this.fechaRelativa(180),
             productoId: 2,
           },
         ],
@@ -234,7 +245,7 @@ export class FarmaciaService {
             id: 301,
             codigoLote: "LOTE-AMX-2027",
             cantidad: 8,
-            fechaVencimiento: "2027-04-20",
+            fechaVencimiento: this.fechaRelativa(160),
             productoId: 3,
           },
         ],
@@ -255,7 +266,7 @@ export class FarmaciaService {
             id: 401,
             codigoLote: "LOTE-LOS-2026",
             cantidad: 15,
-            fechaVencimiento: "2026-12-31",
+            fechaVencimiento: this.fechaRelativa(70),
             productoId: 4,
           },
         ],
@@ -276,7 +287,7 @@ export class FarmaciaService {
             id: 501,
             codigoLote: "LOTE-MET-2027",
             cantidad: 20,
-            fechaVencimiento: "2027-05-15",
+            fechaVencimiento: this.fechaRelativa(200),
             productoId: 5,
           },
         ],
@@ -297,7 +308,7 @@ export class FarmaciaService {
             id: 601,
             codigoLote: "LOTE-SAL-2026",
             cantidad: 12,
-            fechaVencimiento: "2026-10-15",
+            fechaVencimiento: this.fechaRelativa(50),
             productoId: 6,
           },
         ],
@@ -318,7 +329,7 @@ export class FarmaciaService {
             id: 701,
             codigoLote: "LOTE-OME-2027",
             cantidad: 18,
-            fechaVencimiento: "2027-09-01",
+            fechaVencimiento: this.fechaRelativa(300),
             productoId: 7,
           },
         ],
@@ -339,7 +350,7 @@ export class FarmaciaService {
             id: 801,
             codigoLote: "LOTE-LOR-2027",
             cantidad: 25,
-            fechaVencimiento: "2027-11-20",
+            fechaVencimiento: this.fechaRelativa(360),
             productoId: 8,
           },
         ],
@@ -360,7 +371,7 @@ export class FarmaciaService {
             id: 901,
             codigoLote: "LOTE-PARINF-2027",
             cantidad: 14,
-            fechaVencimiento: "2027-03-30",
+            fechaVencimiento: this.fechaRelativa(140),
             productoId: 9,
           },
         ],

@@ -6,9 +6,11 @@ services:
     container_name: postgres_farmacia
     restart: always
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: admin
-      POSTGRES_DB: farmacia_db
+      # Valores por defecto solo para desarrollo local aislado.
+      # En staging o piloto productivo, definir mediante archivo .env sin usar fallbacks.
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-admin}
+      POSTGRES_DB: ${POSTGRES_DB:-farmacia_db}
     ports:
       - "5432:5432"
     volumes:

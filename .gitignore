@@ -8,3 +8,8 @@ pgdata/
 
 # Variables de entorno (seguridad)
 .env
+.env.*
+!.env.example
+
+# Archivos temporales de sistema operativo
+.DS_Store
