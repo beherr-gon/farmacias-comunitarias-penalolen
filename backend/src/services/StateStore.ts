@@ -24,12 +24,25 @@ export class StateStore {
   }
 
   private getPool(): Pool | null {
-    const connectionString = this.getConnectionString();
-    if (!connectionString) return null;
+    const rawConnectionString = this.getConnectionString();
+    if (!rawConnectionString) return null;
 
     if (!this.pool) {
+      let connectionString = rawConnectionString;
       const isLocal =
         connectionString.includes("localhost") || connectionString.includes("127.0.0.1");
+
+      try {
+        const parsed = new URL(connectionString);
+        parsed.searchParams.delete("channel_binding");
+        if (!isLocal) {
+          parsed.searchParams.delete("sslmode");
+        }
+        connectionString = parsed.toString();
+      } catch {
+        // Keep original string if URL parsing fails
+      }
+
       this.pool = new Pool({
         connectionString,
         ssl: isLocal ? undefined : { rejectUnauthorized: false },
