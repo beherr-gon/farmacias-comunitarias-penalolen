@@ -201,10 +201,21 @@ const PRODUCTOS_INICIALES: Producto[] = [
   styleUrl: './app.css',
 })
 export class App implements OnInit {
+  private readonly vercelApiUrl = 'https://farmacias-comunitarias-penalolen.vercel.app/api';
+  readonly adminUrl = this.esLocal()
+    ? 'http://localhost:4201'
+    : 'https://farmacias-comunitarias-penalolen-x9-blue.vercel.app';
   private apiUrl = this.resolverApiUrl();
 
+  private esLocal(): boolean {
+    return (
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    );
+  }
+
   private resolverApiUrl(): string {
-    const fallback = 'http://localhost:3000/api';
+    const fallback = this.esLocal() ? 'http://localhost:3000/api' : this.vercelApiUrl;
     if (typeof window === 'undefined') return fallback;
     try {
       const params = new URLSearchParams(window.location.search);
@@ -611,7 +622,7 @@ export class App implements OnInit {
   }
 
   irAAdmin() {
-    window.location.href = 'http://localhost:4201';
+    window.location.href = this.adminUrl;
   }
 
   // Configuración de Ubicación, Sector y Domicilio (Botón de Ubicación)

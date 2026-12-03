@@ -1,0 +1,13 @@
+{
+  "name": "farmacias-comunitarias-penalolen",
+  "private": true,
+  "dependencies": {
+    "express": "^5.2.1",
+    "pg": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.10"
+  }
+}

@@ -118,8 +118,8 @@
           </button>
 
           <!-- 4. BOTÓN DE ADMINISTRADORES ADELGAZADO A LA MISMA ALTURA -->
-          <a href="http://localhost:4201"
-             title="Ingresar al Sistema de Administradores y Delivery (farmacias_delivery :4201)"
+          <a [href]="adminUrl"
+             title="Ingresar al Sistema de Administradores y Delivery"
              class="hidden md:flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-xs px-2.5 sm:px-3 h-8 sm:h-8.5 rounded-xl border border-white/20 font-medium transition cursor-pointer">
             <svg class="w-3.5 h-3.5 text-white/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
@@ -718,7 +718,7 @@
                 <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
               </svg>
             </button>
-            <a href="http://localhost:4201" target="_blank" title="Sistema Delivery 4201" class="text-[11px] font-bold text-slate-500 hover:text-[#5b4f96] text-center flex flex-col items-center">
+            <a [href]="adminUrl" target="_blank" title="Sistema Delivery" class="text-[11px] font-bold text-slate-500 hover:text-[#5b4f96] text-center flex flex-col items-center">
               <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
               </svg>
@@ -866,8 +866,8 @@
             <div class="bg-[#1e295b] text-white rounded-[32px] p-6 space-y-3">
               <h4 class="font-extrabold text-sm text-white">Logística de Despacho</h4>
               <p class="text-xs text-slate-200">Gestión de rutas por macrosectores para Peñalolén.</p>
-              <a href="http://localhost:4201" target="_blank" class="block w-full text-center bg-white text-[#1e295b] font-bold py-2.5 rounded-2xl text-xs hover:bg-slate-100 transition shadow">
-                Abrir Portal Reparto (4201) →
+              <a [href]="adminUrl" target="_blank" class="block w-full text-center bg-white text-[#1e295b] font-bold py-2.5 rounded-2xl text-xs hover:bg-slate-100 transition shadow">
+                Abrir Portal Reparto →
               </a>
             </div>
 

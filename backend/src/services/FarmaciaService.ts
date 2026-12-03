@@ -70,6 +70,13 @@ export interface PedidoData {
   }[];
 }
 
+export interface FarmaciaState {
+  productos: ProductoData[];
+  pedidos: PedidoData[];
+  recetas: RecetaData[];
+  nextFolioNumber: number;
+}
+
 export class FarmaciaService {
   private productos: ProductoData[] = [];
   private pedidos: PedidoData[] = [];
@@ -78,6 +85,23 @@ export class FarmaciaService {
 
   constructor() {
     this.resetSeedData();
+  }
+
+  public exportState(): FarmaciaState {
+    return {
+      productos: this.productos,
+      pedidos: this.pedidos,
+      recetas: this.recetas,
+      nextFolioNumber: this.nextFolioNumber,
+    };
+  }
+
+  public importState(state: FarmaciaState): void {
+    if (!state || !Array.isArray(state.productos)) return;
+    this.productos = state.productos;
+    this.pedidos = Array.isArray(state.pedidos) ? state.pedidos : [];
+    this.recetas = Array.isArray(state.recetas) ? state.recetas : [];
+    this.nextFolioNumber = typeof state.nextFolioNumber === "number" ? state.nextFolioNumber : 2;
   }
 
   private fechaRelativa(dias: number): string {

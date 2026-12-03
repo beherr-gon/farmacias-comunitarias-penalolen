@@ -87,10 +87,21 @@ export interface ItemRutaSemanal {
   styleUrl: './app.css',
 })
 export class App implements OnInit, OnDestroy {
+  private readonly vercelApiUrl = 'https://farmacias-comunitarias-penalolen.vercel.app/api';
+  readonly tiendaUrl = this.esLocal()
+    ? 'http://localhost:4200'
+    : 'https://farmacias-comunitarias-penalolen.vercel.app';
   private apiUrl = this.resolverApiUrl();
 
+  private esLocal(): boolean {
+    return (
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    );
+  }
+
   private resolverApiUrl(): string {
-    const fallback = 'http://localhost:3000/api';
+    const fallback = this.esLocal() ? 'http://localhost:3000/api' : this.vercelApiUrl;
     if (typeof window === 'undefined') return fallback;
     try {
       const params = new URLSearchParams(window.location.search);

@@ -1,11 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm --prefix frontend-farmacia install",
+  "installCommand": "npm install && npm --prefix frontend-farmacia install",
   "buildCommand": "npm --prefix frontend-farmacia run build",
   "outputDirectory": "frontend-farmacia/dist/frontend-farmacia/browser",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/api/(.*)",
+      "destination": "/api"
+    },
+    {
+      "source": "/((?!api(?:/|$)).*)",
       "destination": "/index.html"
     }
   ]
