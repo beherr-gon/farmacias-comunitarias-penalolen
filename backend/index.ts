@@ -8,15 +8,24 @@ import { PedidoItem } from "./src/entities/PedidoItem";
 import { FarmaciaService } from "./src/services/FarmaciaService";
 
 const app = express();
-const port = 3000;
+const port = parseInt(process.env.PORT || "3000", 10);
 
-// Middleware de CORS manual para permitir peticiones desde cualquier frontend (4200, 4201, etc.)
+// Middleware de CORS + Private Network Access para permitir peticiones desde localhost (4200, 4201) y Vercel (HTTPS -> localhost)
 app.use((req: Request, res: Response, next: NextFunction) => {
-  res.header("Access-Control-Allow-Origin", "*");
-  res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
-  res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept, Authorization");
+  const origin = req.headers.origin;
+  res.header("Access-Control-Allow-Origin", origin || "*");
+  if (origin) {
+    res.header("Vary", "Origin");
+  }
+  res.header("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
+  res.header(
+    "Access-Control-Allow-Headers",
+    (req.headers["access-control-request-headers"] as string) ||
+      "Origin, X-Requested-With, Content-Type, Accept, Authorization"
+  );
+  res.header("Access-Control-Allow-Private-Network", "true");
   if (req.method === "OPTIONS") {
-    res.sendStatus(200);
+    res.sendStatus(204);
     return;
   }
   next();

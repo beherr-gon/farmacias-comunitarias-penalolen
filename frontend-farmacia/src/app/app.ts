@@ -201,7 +201,29 @@ const PRODUCTOS_INICIALES: Producto[] = [
   styleUrl: './app.css',
 })
 export class App implements OnInit {
-  private apiUrl = 'http://localhost:3000/api';
+  private apiUrl = this.resolverApiUrl();
+
+  private resolverApiUrl(): string {
+    const fallback = 'http://localhost:3000/api';
+    if (typeof window === 'undefined') return fallback;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const apiParam = params.get('api');
+      if (apiParam === 'reset') {
+        localStorage.removeItem('farmacia_api_url');
+        return fallback;
+      }
+      if (apiParam) {
+        const clean = apiParam.replace(/\/+$/, '');
+        const normalized = clean.endsWith('/api') ? clean : `${clean}/api`;
+        localStorage.setItem('farmacia_api_url', normalized);
+        return normalized;
+      }
+      return localStorage.getItem('farmacia_api_url') || fallback;
+    } catch {
+      return fallback;
+    }
+  }
 
   // Vista activa: 'home' | 'detalle' | 'categorias' | 'admin' | 'perfil'
   vistaActual = signal<'home' | 'detalle' | 'categorias' | 'admin' | 'perfil'>('home');
