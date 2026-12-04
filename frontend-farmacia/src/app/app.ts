@@ -465,18 +465,64 @@ export class App implements OnInit {
     return list;
   });
 
+  // Receta médica adjunta en checkout (flujo vecino -> validación QF)
+  recetaAdjuntaNombre = signal<string | null>(null);
+  tieneProductoConReceta = computed(() =>
+    this.carrito().some((item) => item.producto.requiereReceta)
+  );
+
+  adjuntarArchivoReceta(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.recetaAdjuntaNombre.set(input.files[0].name);
+      this.mostrarToast(`Receta adjunta: ${input.files[0].name}`, 'exito');
+    }
+  }
+
+  usarRecetaEjemplo() {
+    this.recetaAdjuntaNombre.set('receta_cesfam_penalolen.pdf');
+    this.mostrarToast('Receta médica de ejemplo adjuntada.', 'exito');
+  }
+
+  quitarRecetaAdjunta() {
+    this.recetaAdjuntaNombre.set(null);
+  }
+
   ngOnInit() {
     this.verificarBackend();
     this.cargarProductos();
     this.cargarLotes();
     this.consultarEntregasVecino('11.111.111-1');
 
-    // Auto-rotación del carrusel cada 5 segundos (si no está pausado por el cursor)
-    setInterval(() => {
-      if (!this.carruselPausado()) {
-        this.siguienteSlide();
+    if (typeof window !== 'undefined') {
+      // Auto-rotación del carrusel cada 5 segundos (si no está pausado por el cursor)
+      setInterval(() => {
+        if (!this.carruselPausado()) {
+          this.siguienteSlide();
+        }
+      }, 5000);
+
+      // Sincronización en vivo cada 3.5s para ver cambios de estado (En Ruta / Entregado) al instante
+      setInterval(() => {
+        const rut = this.usuarioAutenticado()?.rut || '11.111.111-1';
+        this.consultarEntregasVecino(rut);
+        if (this.entregaRastreada()?.folio) {
+          this.refrescarEntregaRastreada(this.entregaRastreada().folio);
+        }
+      }, 3500);
+    }
+  }
+
+  private async refrescarEntregaRastreada(folio: string) {
+    try {
+      const res = await fetch(`${this.apiUrl}/pedidos/${folio}`);
+      if (res.ok) {
+        const data = await res.json();
+        this.entregaRastreada.set(data);
       }
-    }, 5000);
+    } catch {
+      // Silencioso en polling
+    }
   }
 
   // Navegación y cálculo de posiciones para el Carrusel de Tamaño Fijo con Tarjetas Visibles
@@ -871,6 +917,12 @@ export class App implements OnInit {
               nombre: this.usuarioAutenticado()?.nombre || 'Juan Pérez González',
             }
           : undefined,
+      recetaAdjunta: this.recetaAdjuntaNombre()
+        ? {
+            nombreArchivo: this.recetaAdjuntaNombre()!,
+            institucion: 'CESFAM Peñalolén • Receta adjunta por vecino',
+          }
+        : undefined,
     };
 
     try {
@@ -894,7 +946,7 @@ export class App implements OnInit {
 
         if (data.folio) {
           this.folioRastreo.set(data.folio);
-          await this.consultarEntregasVecino('11.111.111-1');
+          await this.consultarEntregasVecino(this.usuarioAutenticado()?.rut || '11.111.111-1');
         }
 
         // Actualizar stock localmente si está Producto A
@@ -907,6 +959,7 @@ export class App implements OnInit {
         this.productos.set(updated);
 
         this.carrito.set([]);
+        this.recetaAdjuntaNombre.set(null);
         this.mostrarToast(`¡Compra exitosa! Folio: ${data.folio}`, 'exito');
         await this.cargarProductos();
         await this.cargarLotes();

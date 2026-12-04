@@ -560,8 +560,9 @@ export class FarmaciaService {
     resultadoSimulado: "APROBADO" | "RECHAZADO";
     tipoEntrega?: "RETIRO" | "DESPACHO";
     datosDespacho?: any;
+    recetaAdjunta?: { nombreArchivo?: string; medico?: string; institucion?: string };
   }) {
-    const { items, resultadoSimulado, tipoEntrega = "RETIRO", datosDespacho } = params;
+    const { items, resultadoSimulado, tipoEntrega = "RETIRO", datosDespacho, recetaAdjunta } = params;
 
     if (!items || items.length === 0) {
       throw new Error("El carrito no contiene productos.");
@@ -704,6 +705,34 @@ export class FarmaciaService {
     };
 
     this.pedidos.unshift(nuevoPedido);
+
+    const itemsConReceta = itemsProcesados.filter((it) => it.productoRef.requiereReceta);
+    if (recetaAdjunta?.nombreArchivo || itemsConReceta.length > 0) {
+      const medsReceta =
+        itemsConReceta.length > 0
+          ? itemsConReceta.map((it) => it.nombre).join(", ")
+          : itemsProcesados.map((it) => it.nombre).join(", ");
+      const principioReceta =
+        itemsConReceta.length > 0
+          ? itemsConReceta[0].productoRef.principioActivo
+          : itemsProcesados[0].productoRef.principioActivo;
+
+      const nuevaReceta: RecetaData = {
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        folio: `REC-${folio}`,
+        pacienteNombre: datosDespacho?.nombre || "Juan Pérez González",
+        pacienteRut: datosDespacho?.rut || "11.111.111-1",
+        medicamento: medsReceta,
+        principioActivo: principioReceta,
+        dosis: "Según prescripción adjunta en pedido",
+        medicoPrescriptor: recetaAdjunta?.medico || "Médico CESFAM Peñalolén (Receta Digital)",
+        institucion: recetaAdjunta?.institucion || "CESFAM Peñalolén • Adjunta en compra",
+        fechaEmision: new Date().toISOString().split("T")[0],
+        estado: "PENDIENTE",
+        observaciones: `Pedido ${folio} · Archivo adjunto: ${recetaAdjunta?.nombreArchivo || "receta_adjunta.pdf"}. Requiere revisión del Químico Farmacéutico antes del despacho.`,
+      };
+      this.recetas.unshift(nuevaReceta);
+    }
 
     return {
       exito: true,

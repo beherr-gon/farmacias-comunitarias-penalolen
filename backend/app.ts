@@ -138,7 +138,7 @@ app.get("/api/lotes", (_req: Request, res: Response) => {
 // HU-02: Confirmar pedido con simulación de pago (Aprobado / Rechazado) y descuento FEFO
 app.post("/api/pedidos/simular", async (req: Request, res: Response) => {
   try {
-    const { items, resultadoSimulado, tipoEntrega, datosDespacho } = req.body;
+    const { items, resultadoSimulado, tipoEntrega, datosDespacho, recetaAdjunta } = req.body;
 
     if (!items || !Array.isArray(items) || items.length === 0) {
       res.status(400).json({ error: "Debe incluir al menos un producto en el pedido." });
@@ -155,6 +155,7 @@ app.post("/api/pedidos/simular", async (req: Request, res: Response) => {
       resultadoSimulado,
       tipoEntrega: tipoEntrega || "RETIRO",
       datosDespacho,
+      recetaAdjunta,
     });
 
     await stateStore.saveToDb(farmaciaService);
